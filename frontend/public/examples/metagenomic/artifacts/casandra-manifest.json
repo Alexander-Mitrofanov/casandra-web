@@ -1,5 +1,5 @@
 {
-  "bundle_manifest_sha256": "966c4522d38585db6c3dbca14566aa25d520b7c165f487abe5f35845441eb1b3",
+  "bundle_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
   "files": {
     "cas_proteins.tsv": {
       "sha256": "80ddd8dd6fb2070bf53a499a9df2ac4e9c7ede1e9bd2082c1a14028c60527f67",
@@ -30,24 +30,24 @@
       "size": 4010
     },
     "extraction/genes.jsonl": {
-      "sha256": "7016819ad0c94eb52142260cd4350c0bd3da6cf6d91d189a8df6f14e8c822f89",
-      "size": 54747
+      "sha256": "32ae1a0b901d92e4c4ec986a5f1619b29abb318a4272cf9b4f968acfbd89e5e1",
+      "size": 51557
     },
     "extraction/manifest.json": {
-      "sha256": "13499f57f8c4bc2d264fbb129c07015e84b7818d70d6589548a3ee2eedb51fb0",
-      "size": 1429
+      "sha256": "969b52d63d5e270cce2c6119f267d415b0219b53c7d6e7c0e91b1a7a71e75f11",
+      "size": 1284
     },
     "extraction/proteins.faa": {
-      "sha256": "37b85a14de150e9efc40cb7c0432bd63e568998963c9505380844a4dcc34e92d",
-      "size": 14424
+      "sha256": "61f858a6fcfe8cc05ef4e28dcac6f61ec3bf680ea8d930c0755d3557ddf84e8b",
+      "size": 11234
     },
     "protein_predictions.jsonl": {
-      "sha256": "eb3af7d630b6548408e5b2bb905f6f5ac36fa588498c57d3385caefdb6a090a0",
-      "size": 108950
+      "sha256": "985b5664b787eb3a7ad8d2af2ddebf39bff04a6fa2c531f14ce3262b656caa86",
+      "size": 109258
     },
     "proteins.jsonl": {
-      "sha256": "8827f0fe150ceaa9a2f27aad2744ed662ff134c8c955016fdfc20fedd6d55b40",
-      "size": 163983
+      "sha256": "9fe9d132fe47cdb514065e02b9d9a15c1637b23f5d6addf4198eb07a0e10f4e0",
+      "size": 161101
     },
     "rejected_cassette_candidates.jsonl": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -58,8 +58,8 @@
       "size": 729
     },
     "run.json": {
-      "sha256": "5aaabf14d69d7262b85265f7638616f71a7e865ae1095ad66b22c5170f7897a2",
-      "size": 1110
+      "sha256": "86f120910a80410d9bbf843a0b46a4e54d9b660a4f2a2de800a8de68bebb5a93",
+      "size": 1651
     }
   },
   "schema_version": 5

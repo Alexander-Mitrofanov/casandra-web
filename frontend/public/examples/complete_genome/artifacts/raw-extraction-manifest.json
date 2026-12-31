@@ -13,12 +13,12 @@
       "size": 352714
     },
     "genes.jsonl": {
-      "sha256": "aa02ac001d8519fb679a477135be5b7d14071a8a9f54d887a888d3dfc09ba3fc",
-      "size": 4298347
+      "sha256": "38ff26e39e4c4b268b5b057d68c79c5847f767b6aa7638866431e524c5c03ade",
+      "size": 4040827
     },
     "proteins.faa": {
-      "sha256": "a6403a101fdfe63509130e049201558776f56874822eaae005f1eb41b98a314b",
-      "size": 1150719
+      "sha256": "02ba3d2efd01250f7327807e8759cef7c0383709486b48bd54e93db13a360108",
+      "size": 893199
     }
   },
   "caller": {
@@ -33,10 +33,10 @@
     "upstream_algorithm": "Prodigal v2.6.3+31b300a with Pyrodigal fixes",
     "version": "3.7.1"
   },
-  "created_at": "2026-09-20T07:33:23.483485+00:00",
+  "created_at": "2026-12-29T14:00:59.325346+00:00",
   "extraction_id": "casandra-pyrodigal-proteins-v3-linear-time",
   "input": {
-    "path": "/home/alex/CodexProjects/CasAndraProject/web-server/releases/cap15-2026-09-20/example-run-v3/jobs/jobs/ff2008b2642c87cd7d3c88bef08841e4/input/genome.fasta",
+    "path": "input.fna",
     "sha256": "717f163318e7aa187d2e3da7de870dd947903ccd75a75c61b1667b02d473f0a1"
   },
   "schema_version": 3

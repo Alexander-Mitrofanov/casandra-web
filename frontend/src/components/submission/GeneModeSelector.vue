@@ -9,7 +9,7 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue", "update:includeCrisprArrays"]);
 const descriptions = Object.freeze({
   complete_genome: "Find Cas genes and classify genomic cassettes.",
-  annotate_cas_genes: "Identify each protein’s Cas family, or report no cas.",
+  annotate_cas_genes: "Review Cas families, withheld calls and negatives.",
   classify_cassette: "Classify one ordered set of putative Cas proteins.",
   metagenomic: "Find Cas genes in each nucleotide record independently.",
 });

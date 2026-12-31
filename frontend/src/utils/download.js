@@ -4,6 +4,11 @@ export function saveBlob(blob, filename) {
   link.href = url;
   link.download = filename;
   link.rel = "noopener";
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  document.body.append(link);
+  try {
+    link.click();
+  } finally {
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  }
 }

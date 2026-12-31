@@ -1,99 +1,49 @@
-# CasAndra web frontend
+# CasAndra browser client
 
-Vue 3/Vite client for the CasAndra public analysis service. It accepts
-nucleotide or amino-acid FASTA according to the selected analysis mode, submits
-an asynchronous job, keeps the active credential in tab-scoped session state,
-polls status, and presents mode-specific results and checksummed artifacts.
+This Vue 3 and Vite application serves the four analysis modes listed in the [project guide](../README.md). The [release record](release.json) identifies the intended service, model and saved assets.
 
-## Analysis modes
+## Local development and review
 
-| UI choice / API value | Input | Result |
-| --- | --- | --- |
-| Global analysis / `complete_genome` | Nucleotide FASTA; one or more complete-genome records | Detect, annotate, and classify Cas genes with fixed `single` gene calling |
-| Annotate Cas genes / `annotate_cas_genes` | Amino-acid FASTA; potentially many protein records | Every record is shown independently by its Cas family/profile identity (for example `Cas3` or `Cas9`), or exact `no cas`; system class/type/subtype is supplementary |
-| Classify cassette / `classify_cassette` | One ordered amino-acid FASTA representing one putative cassette | One coordinate-free CRISPR–Cas classification; input order supplies architecture evidence for Type II and Type III |
-| Metagenomic analysis / `metagenomic` | Nucleotide FASTA; one or more metagenomic records | Cas genes detected separately per record with fixed `meta` gene calling |
-
-Global analysis includes an optional “complement the analysis with CRISPR array
-detection” control. It is off by default and is not offered for the
-other modes. The question-mark help beside Global analysis describes CasAndra;
-the help beside the array option describes CRISPRidentify as an independent
-context detector. Array proximity never changes or confirms a CasAndra call.
-
-The bundled Global analysis example is the full 1,852,433-base
-`NC_002737.2` RefSeq genome. Its arrays-off precomputed result is captured from
-the production worker contract and contains an accepted Type II-A cassette at
-bases 854,751–860,064. Loading that input never changes the array checkbox; if
-the checkbox is enabled, Run analysis submits the arrays-enabled job live.
-
-The client sends `analysis_mode`, `sequence`, `filename`, and
-`include_crispr_arrays`. It reads live nucleotide and protein count/length caps
-from `/casandra/api/v1/config`, validates the alphabet for the selected mode,
-and clears the array flag when the user leaves complete-genome mode.
-
-## Local development
+Run these commands from `frontend` with Node 24.
 
 ```bash
-npm install
-npm run dev
+npm ci --ignore-scripts
 npm test
-npm run build
+npm run build:publication
 ```
 
-Copy `.env.example` to an untracked environment file when needed:
+`npm run dev` starts a local development server. `npm run build` produces a general-purpose build for a configured origin. For local configuration use an untracked environment file based on [.env.example](.env.example). `VITE_API_BASE_URL` specifies an exact HTTPS origin without a path. Loopback HTTP is supported for development. An empty value in a general build selects the page origin. `VITE_BASE_PATH` specifies the site's prefix.
 
-- `VITE_API_BASE_URL` is the exact HTTPS API origin, without a path. An empty value uses the page origin.
-- `VITE_BASE_PATH` is the GitHub Pages project path, such as `/casandra/`.
+The publication build reads [release.json](release.json). It refuses a conflicting API origin or site path. Run it in the full repository so the verifier can also inspect the backend modules and recorded API responses. It creates `dist/release.json` and `dist/site-build.json` alongside the page. A changed source, package lock, frontend configuration or output invalidates the build record. The [offline checker](../scripts/verify-publication.py) also checks the reviewed build digest. When preparing a new release, review the new build and its source and output inventories before changing the digest.
 
-Every API request is rooted at `/casandra/api/v1`. A production build emits a restrictive Content Security Policy whose `connect-src` contains only the page origin and the configured API origin.
+## Public reading routes
 
-## Browser-side security and recovery
+- `?guide=1` opens the guide. `?guide=1#examples` and `?guide=1#access` open the example list and the service notice.
+- `?example=complete_genome` opens the saved full-reference result. The other three API mode names work the same way.
+- The guide and saved example routes do not restore private jobs. A private recovery fragment directs the browser back to the analysis page.
 
-API requests use the access token only in the `Authorization: Bearer` header. After submission, the client can create a private analysis link whose job ID and capability appear only in the URL fragment (`#recover=...`), never in its path or query. Browsers do not transmit fragments in HTTP requests or referrer headers. When the link is opened, the client validates it, immediately removes the fragment from the address bar with `history.replaceState`, and retains the credential in `sessionStorage` for same-tab reloads. Leaving the analysis, an expired/unauthorized response, or an invalid stored credential clears that session state. The application does not send the capability to analytics or logs, but anyone holding the private link can access the job while it remains available.
+**Test example** fills the form. **View saved result** reads the matching calculation without submitting a job. **Run on server** requests a new calculation. An edit or enabling the optional array search requires a new run. All four saved jobs used the local queue with arrays off. Their prediction files and applicable cassette exports matched the recorded public runs of 29 December 2026. A separate local capture ID records their origin.
 
-Artifact URLs supplied in job metadata are not followed; downloads are reconstructed from the fixed API route and artifact ID. The static page also fails closed when embedded in another site’s frame, which supplements controls unavailable as GitHub Pages response headers.
+File and example selection belong to the current mode. An interrupted or failed replacement blocks submission until the user edits, replaces or deliberately restores the previous input. Chosen files over two million characters use a read-only 4,000-character preview. The full file is checked and submitted. The browser counts UTF-8 bytes for the serialized request. The API has final authority over acceptance.
 
-The frontend is suitable only for non-sensitive research sequence. TLS and the bearer token do not hide sequence from the service operator. Retention, authorization, storage isolation, and deletion must also be enforced by the backend.
+## Service status and submission
 
-## Result semantics
+API calls use `/casandra/api/v1`. The public release checks health, configuration and model identity together within 15 seconds. A still unanswered startup metadata request gets at most one retry after seven seconds. Once headers arrive the browser waits for the body within the same deadline. A mismatch or unverified release holds uploads. The user can retry the status check or open an unedited saved result.
 
-Complete-genome and metagenomic visualizations and tables use 1-based,
-inclusive coordinates on the submitted source record. Minus-strand Cas arrows
-point left, but the contig is never reverse-complemented in the display.
-Metagenomic records remain separate. Protein annotation and cassette
-classification are coordinate-free; the latter preserves FASTA record order as
-scientific evidence rather than inventing positions.
+The public client verifies the service version again before sending data. Where explicitly supported it also checks general admission status. Availability cannot reserve a queue slot. No submission is automatically repeated. An ambiguous timeout or server error can mean that the first request reached the server. A confirmed capacity response can include a suggested delay. Editing and file replacement are disabled only during the actual submission.
 
-Every completed mode exposes `result-summary.json`, mode-native downloads, and
-the checksummed `casandra-results.zip`. A shared result workbench renders
-strand-aware genomic features for complete-genome and metagenomic modes, an
-ordered score landscape for protein annotation, and a coordinate-free protein
-architecture for cassette classification. Every plotted Cas gene, protein,
-cassette, and CRISPR array is pointer- and keyboard-selectable. Selection opens
-an inline inspector with exact annotations and available protein, coding-DNA,
-source-forward, repeat, and spacer sequences, plus per-feature JSON and FASTA.
+## Private analysis links
 
-The inspector securely loads `casandra-results.json` through the authenticated
-artifact endpoint; the access token is never placed in a URL. The same complete
-validated result is downloadable as JSON or RFC-4180 CSV. Mode-specific FASTA
-choices include all/Cas-only proteins for protein modes, Cas protein/coding DNA
-for genome modes, and CRISPR array/components when arrays exist. Native reports,
-manifests, TSV/GFF3 files, and the ZIP remain available under Technical
-artifacts.
+The API receives the job capability in the `Authorization` header. The private analysis link carries the job ID and capability in a URL fragment. Opening the link removes the fragment from the address bar. The active credential is kept in tab-scoped session storage when available. Anyone with a valid link can open that job. Keep it out of screenshots, logs and support requests.
 
-Protein annotation also adds
-`protein-predictions.jsonl` plus CasAndra run/manifest provenance; cassette
-classification adds that file and
-`cassette-classification.json`; genome modes add coordinate-bearing TSV/GFF3
-and CasAndra provenance downloads. The progress display uses `queued`, a
-mode-specific CasAndra step, `indexing`, `packaging`, and completion. A
-CRISPRidentify step and CRISPRidentify downloads appear only for a
-complete-genome job that requested array detection.
+A second link opens a choice while a job is active or a new submission awaits confirmation. Save the first private link before switching. The second job must respond successfully before it replaces the stored credential. An invalid or expired second link leaves the first job accessible. Switching does not cancel the old job. Leaving clears this tab's credential. Access errors for the current job and the recorded expiry also clear it. A missing individual file does not expire the whole job.
 
-When arrays were not requested, the UI treats the empty collection (and the
-zero count in genome summaries) as the explicit `not_requested` state, not as a
-detector result. When arrays were requested, CasAndra cassette evidence and
-CRISPRidentify v2 array evidence remain distinct; proximity is shown and is not
-promoted to proof of biological linkage. A requested detector run with zero
-accepted arrays is a successful no-result and is distinguishable from arrays
-being off.
+Service operators can see submitted sequence and headers. Submit only non-sensitive research input. Retention and deletion are backend responsibilities. The form does not run inside another site's frame.
+
+## Reading the exports
+
+Genomic coordinates are one-based and inclusive on the original record. The map shows minus-strand arrows facing left. Metagenomic records remain separate. Protein modes preserve input order without inventing genomic positions.
+
+Each saved input, job and result file is requested using its SHA-256 in the URL. The client also checks the bytes before displaying or saving them. For private jobs the client builds the artifact URL from the API route, job ID and artifact ID. It checks the recorded byte length and digest. A stored result identifies its own program and model where available. Older or incomplete release records are labelled separately.
+
+The ZIP is available directly above the individual formats. **Raw evidence files** contains the native reports and manifests. Feature JSON and CSV list the reported features. For all translations from a genome or metagenome, including initial negatives, use `protein-predictions.jsonl` under raw evidence or `casandra/protein_predictions.jsonl` inside the ZIP. Each mode also offers its relevant FASTA exports. A CRISPR array search with no detections is distinguishable from a search that was never requested.

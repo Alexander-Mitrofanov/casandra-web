@@ -33,7 +33,7 @@ describe("CasAndra user interface", () => {
     let finishInput;
     const inputResponse = new Promise((resolve) => { finishInput = resolve; });
     const fetchExample = exampleFetch();
-    vi.stubGlobal("fetch", vi.fn((url, ...rest) => String(url).endsWith("input.faa")
+    vi.stubGlobal("fetch", vi.fn((url, ...rest) => String(url).split("?")[0].endsWith("input.faa")
       ? inputResponse : fetchExample(url, ...rest)));
     const view = render(AnalysisForm, {
       props: { service: { state: "online" }, limits, hasActiveJob: false },
@@ -42,7 +42,7 @@ describe("CasAndra user interface", () => {
     await fireEvent.update(screen.getByRole("textbox", { name: /Protein FASTA/i }), ">previous_input\nMKTWACDEFGHIKLMNPQRSTVWY\n");
     const run = screen.getByRole("button", { name: "Run analysis" });
     expect(run).toBeEnabled();
-    await fireEvent.click(screen.getByRole("button", { name: "Test Annotate Cas genes example" }));
+    await fireEvent.click(screen.getByRole("button", { name: "Test example for Annotate Cas genes" }));
     expect(run).toBeDisabled();
     // Enter can submit the form even when the button is disabled.
     await fireEvent.submit(run.closest("form"));
@@ -55,11 +55,11 @@ describe("CasAndra user interface", () => {
   });
 
   it.each([
-    ["complete_genome", /Complete genome/i, "Test Complete genome example", /NC_002737\.2_complete_genome/, false],
-    ["annotate_cas_genes", /Annotate Cas genes/i, "Test Annotate Cas genes example", /SPY_RS04360_cas9/, false],
-    ["classify_cassette", /Classify cassette/i, "Test Classify cassette example", /SPY_RS04360_cas9/, false],
-    ["metagenomic", /Metagenomic analysis/i, "Test Metagenomic analysis example", /spyogenes_type_IIA_locus/, false],
-  ])("loads the selected %s example input, then completes through Run analysis", async (mode, radioName, exampleButton, header, includeArrays) => {
+    ["complete_genome", /Complete genome/i, "Test example for Complete genome", /NC_002737\.2_complete_genome/, false],
+    ["annotate_cas_genes", /Annotate Cas genes/i, "Test example for Annotate Cas genes", /SPY_RS04360_cas9/, false],
+    ["classify_cassette", /Classify cassette/i, "Test example for Classify cassette", /SPY_RS04360_cas9/, false],
+    ["metagenomic", /Metagenomic analysis/i, "Test example for Metagenomic analysis", /spyogenes_type_IIA_locus/, false],
+  ])("loads the selected %s example input, then opens with View saved result", async (mode, radioName, exampleButton, header, includeArrays) => {
     const submit = vi.spyOn(api, "submit");
     vi.stubGlobal("fetch", vi.fn(exampleFetch()));
     const view = render(AnalysisForm, {
@@ -76,7 +76,7 @@ describe("CasAndra user interface", () => {
     if (includeArrays) expect(arrays).toBeChecked();
     else expect(arrays).not.toBeChecked();
 
-    await fireEvent.click(screen.getByRole("button", { name: "Run analysis" }));
+    await fireEvent.click(screen.getByRole("button", { name: "View saved result" }));
     await waitFor(() => expect(view.emitted()["example-completed"]).toHaveLength(1));
     const completed = view.emitted()["example-completed"][0][0];
     expect(completed.summary.analysis_mode).toBe(mode);
@@ -97,7 +97,7 @@ describe("CasAndra user interface", () => {
     const arrays = screen.getByRole("checkbox", { name: /CRISPR array detection/i });
     await fireEvent.click(arrays);
     expect(arrays).toBeChecked();
-    await fireEvent.click(screen.getByRole("button", { name: "Test Complete genome example" }));
+    await fireEvent.click(screen.getByRole("button", { name: "Test example for Complete genome" }));
     await waitFor(() => expect(screen.getByRole("textbox", { name: /Nucleotide FASTA/i }).value).toContain("NC_002737.2_complete_genome"));
     expect(arrays).toBeChecked();
 
@@ -137,7 +137,7 @@ describe("CasAndra user interface", () => {
     const view = render(AnalysisForm, {
       props: { service: { state: "online" }, limits: fullGenomeLimits, hasActiveJob: false },
     });
-    await fireEvent.click(screen.getByRole("button", { name: "Test Complete genome example" }));
+    await fireEvent.click(screen.getByRole("button", { name: "Test example for Complete genome" }));
     const input = screen.getByRole("textbox", { name: /Nucleotide FASTA/i });
     await waitFor(() => expect(input.value).toContain("NC_002737.2_complete_genome"));
     await fireEvent.update(input, `${input.value}A`);
@@ -154,7 +154,7 @@ describe("CasAndra user interface", () => {
     expect(screen.getByText(/Cas protein; arrow = strand/)).toBeInTheDocument();
     expect(screen.queryByText("CRISPR array")).not.toBeInTheDocument();
     const cassettePicker = screen.getByRole("group", { name: `Cas cassettes on ${sourceId}` });
-    const typeIia = within(cassettePicker).getByRole("button", { name: /Select cassette II-A, bases 854,751–860,064/i });
+    const typeIia = within(cassettePicker).getByRole("button", { name: /Select cassette II-A 854,751–860,064 bases/i });
     expect(typeIia).toHaveTextContent("II-A");
     await fireEvent.click(typeIia);
     expect(view.emitted()["feature-selected"].at(-1)[0]).toMatchObject({ kind: "cassette", type: "II", subtype: "II-A" });
@@ -202,7 +202,7 @@ describe("CasAndra user interface", () => {
     const quickButtons = within(quickSelect).getAllByRole("button");
     expect(quickButtons).toHaveLength(3);
     expect(quickButtons.every((button) => button.tagName === "BUTTON")).toBe(true);
-    await fireEvent.click(within(quickSelect).getByRole("button", { name: /Select Cas1, bases 13,857\u201314,726/i }));
+    await fireEvent.click(within(quickSelect).getByRole("button", { name: /Select Cas1 13,857\u201314,726 bases/i }));
     expect(view.emitted()["feature-selected"].at(-1)[0]).toMatchObject({ protein_id: "cas1", kind: "cas_gene" });
     expect(cas1Group).toHaveAttribute("aria-pressed", "true");
 
@@ -238,7 +238,7 @@ describe("CasAndra user interface", () => {
 
   it("shows a larger clean service state without API version copy", () => {
     render(ServiceStatus, { props: { service: { state: "online", version: "0.1.0" } } });
-    expect(screen.getByText("Service ready")).toBeInTheDocument();
+    expect(screen.getByText("Service online")).toBeInTheDocument();
     expect(screen.queryByText(/API 0\.1\.0/i)).not.toBeInTheDocument();
   });
 
@@ -281,7 +281,7 @@ describe("CasAndra user interface", () => {
     const view = render(AnalysisForm, { props: { service: { state: "online" }, limits, hasActiveJob: false } });
     const inputSection = view.container.querySelector(".input-section");
     expect(inputSection).not.toBeNull();
-    expect(within(inputSection).getByRole("button", { name: "Test Complete genome example" })).toBeInTheDocument();
+    expect(within(inputSection).getByRole("button", { name: "Test example for Complete genome" })).toBeInTheDocument();
     expect(within(inputSection).getByRole("button", { name: "Input help for Complete genome" })).toBeInTheDocument();
     const run = within(inputSection).getByRole("button", { name: "Run analysis" });
     expect(run).toBeInTheDocument();
@@ -331,7 +331,7 @@ describe("CasAndra user interface", () => {
     const submitRow = run.closest(".input-submit-row");
     expect(summary.nextElementSibling).toBe(submitRow);
     expect(submitRow.nextElementSibling).toBe(error);
-    expect(error).toHaveTextContent("Submission failed");
+    expect(error).toHaveTextContent("We could not confirm submission.");
   });
 
   it("keeps source filenames automatic and preserves an uploaded FASTA name", async () => {
@@ -371,7 +371,7 @@ describe("CasAndra user interface", () => {
     window.history.replaceState(null, "", "#analysis-choice");
     expect(screen.getAllByRole("radio")).toHaveLength(4);
     expect(screen.getByText("Find Cas genes and classify genomic cassettes.")).toBeInTheDocument();
-    expect(screen.getByText("Identify each protein’s Cas family, or report no cas.")).toBeInTheDocument();
+    expect(screen.getByText("Review Cas families, withheld calls and negatives.")).toBeInTheDocument();
     const hoverHelp = screen.getByRole("button", { name: "About Complete genome analysis" });
     await fireEvent.mouseEnter(hoverHelp.closest(".info-tooltip"));
     expect(screen.getByRole("region", { name: "About Complete genome analysis" })).toBeInTheDocument();

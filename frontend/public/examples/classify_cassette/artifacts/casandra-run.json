@@ -1,7 +1,7 @@
 {
   "analysis": "classify_cassette",
-  "bundle_id": "casandra-full361-v3-cap15-2026-09-20-v1",
-  "bundle_manifest_sha256": "966c4522d38585db6c3dbca14566aa25d520b7c165f487abe5f35845441eb1b3",
+  "bundle_id": "casandra-cap15-residual-2026-11-20-v1",
+  "bundle_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
   "bundle_role": "local_successor_candidate",
   "cas_proteins": 3,
   "classification": {
@@ -11,8 +11,8 @@
     "subtype": "II-A",
     "type": "II"
   },
-  "cpu_threads": 2,
-  "created_at": "2026-09-20T07:33:38.233397+00:00",
+  "cpu_threads": 3,
+  "created_at": "2026-12-29T14:01:11.630642+00:00",
   "crispr_array_prediction": false,
   "inputs": [
     {
@@ -21,11 +21,11 @@
       "sha256": "73599afe1b5e91adab4f1cd90d73d5bee70fed7941481063733c1109d4aede73"
     }
   ],
-  "model_id": "casandra-full361-v3-cap15-2026-09-20-v1-protein",
+  "model_id": "casandra-cap15-residual-2026-11-20-v1-protein",
   "offline_inference": true,
   "program": "CasAndra",
-  "program_version": "0.3.0.dev2",
+  "program_version": "0.3.0.dev5",
   "protein_records": 4,
   "schema_version": 1,
-  "wall_seconds": 0.19756929299910553
+  "wall_seconds": 0.21377174789085984
 }

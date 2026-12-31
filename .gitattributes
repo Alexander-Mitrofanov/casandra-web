@@ -1,2 +1,8 @@
+# Saved inputs, results and the evaluated Python sources are byte-pinned.
+frontend/public/examples/** -text
+frontend/release.json text eol=lf
+backend/pyproject.toml text eol=lf
+backend/src/casandra_web/*.py text eol=lf
+frontend/public/ATTRIBUTION.txt text eol=lf
 frontend/public/examples/**/artifacts/*.csv binary
 frontend/public/examples/**/artifacts/*.tsv binary

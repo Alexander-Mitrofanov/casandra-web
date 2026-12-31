@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, within, cleanup, waitFor } from "@testing-library/vue";
 import DownloadsPanel from "../src/components/results/DownloadsPanel.vue";
+import { createHash } from "node:crypto";
 import { api } from "../src/api.js";
 import ResultsView from "../src/components/results/ResultsView.vue";
 import ProteinExplorer from "../src/components/results/ProteinExplorer.vue";
@@ -9,6 +10,7 @@ import ordered from "./release_fixtures/cap15_classify_cassette.json";
 import genome from "./release_fixtures/cap15_complete_genome.json";
 import meta from "./release_fixtures/cap15_metagenomic.json";
 import legacy from "./release_fixtures/original_annotate_cas_genes.json";
+import { exampleJob } from "./exampleFixtures.js";
 import { decisionLabel } from "../src/utils/specificity.js";
 
 afterEach(cleanup);
@@ -30,9 +32,34 @@ describe("paired-release specificity presentation", () => {
     expect(within(region).queryByText("CDS 21")).toBeNull();
   });
 
+  it.each([
+    ["classify_cassette", "3 supported Cas calls · 1 original-core negative · 0 withheld calls"],
+    ["annotate_cas_genes", "3 supported Cas calls · 2 original-core negatives · 0 withheld calls"],
+  ])("labels the saved %s counts without changing the records", (mode, expected) => {
+    const job = exampleJob(mode);
+    render(ProteinExplorer, { props: { summary: job.summary, details: job.interactive_results } });
+    expect(document.querySelector(".protein-composition-label")).toHaveTextContent(expected);
+  });
+
+  it("identifies missing profile scores both on screen and on each chart point", () => {
+    const current = exampleJob("annotate_cas_genes");
+    render(ProteinExplorer, { props: { summary: current.summary, details: current.interactive_results } });
+    expect(screen.getByText(/zero margin can mean neither profile matched/)).toBeVisible();
+    expect(screen.getAllByRole("button", { name: /missing negative hit uses a placeholder/ })).toHaveLength(5);
+  });
+
+  it("uses the singular for one withheld call and plural for zero counts", () => {
+    const row = protein.summary.protein_predictions.find(p => p.abstained_from_baseline_Cas_call);
+    const summary = { ...protein.summary, protein_predictions: [row] };
+    render(ProteinExplorer, { props: { summary } });
+    expect(document.querySelector(".protein-composition-label")).toHaveTextContent(
+      "0 supported Cas calls · 0 original-core negatives · 1 withheld call",
+    );
+  });
+
   it("keeps supported, original-negative and all three withheld states distinct", async () => {
     render(ProteinExplorer, { props: { summary: protein.summary, details: protein.interactive_results } });
-    expect(document.querySelector(".protein-composition-label")).toHaveTextContent("1 supported Cas calls · 1 original-core negatives · 3 withheld calls");
+    expect(document.querySelector(".protein-composition-label")).toHaveTextContent("1 supported Cas call · 1 original-core negative · 3 withheld calls");
     expect(document.querySelector(".threshold-line")).toBeNull();
     expect(document.querySelector("#protein-plot-title")).toHaveTextContent("Original-core score margins before specificity rules");
     await fireEvent.update(screen.getByLabelText("Calls"), "abstained");
@@ -83,16 +110,21 @@ describe("paired-release specificity presentation", () => {
   it("makes raw gene evidence, rejected candidates and the complete ZIP downloadable", async () => {
     const token="local-test-token";
     const spy=vi.spyOn(api,"downloadArtifact").mockResolvedValue(new Blob(["fixture"],{type:"application/octet-stream"}));
-    vi.spyOn(HTMLAnchorElement.prototype,"click").mockImplementation(()=>{});
-    render(DownloadsPanel,{props:{job:genome,credential:{jobId:genome.job_id,accessToken:token}}});
-    await fireEvent.click(screen.getByText(/Raw evidence and complete bundle/));
+    const save=vi.spyOn(HTMLAnchorElement.prototype,"click").mockImplementation(()=>{});
+    const fixture = { ...genome, artifacts: genome.artifacts.map(a => ({
+      ...a, size_bytes: 7, sha256: createHash("sha256").update("fixture").digest("hex"),
+    })) };
+    render(DownloadsPanel,{props:{job:fixture,credential:{jobId:genome.job_id,accessToken:token}}});
+    await fireEvent.click(screen.getByText(/Raw evidence files/, { selector: "summary" }));
     for (const name of ["protein-predictions.jsonl","gene-records.jsonl","raw-rejected_cassette_candidates.jsonl","casandra-results.zip"]) {
-      const button=screen.getByRole("button",{name:new RegExp(`Download ${name.replaceAll(".","\\.")} as`)});
+      const button=screen.getByRole("button",{name:new RegExp(`^${name.replaceAll(".","\\.")} .* Download$`)});
       await fireEvent.click(button);
       const artifact=genome.artifacts.find(x=>x.name===name);
-      await waitFor(()=>expect(spy).toHaveBeenLastCalledWith(genome.job_id,artifact.artifact_id,token));
+      await waitFor(()=>expect(spy).toHaveBeenLastCalledWith(genome.job_id,artifact.artifact_id,token,expect.objectContaining({signal:expect.any(AbortSignal)})));
       await waitFor(()=>expect(button).toBeEnabled());
+      expect(screen.queryByRole("alert")).toBeNull();
     }
+    expect(save).toHaveBeenCalledTimes(4);
   });
   it("renders the unchanged original rollback result through the same frontend", () => {
     render(ResultsView,{props:{job:legacy}});

@@ -1,4 +1,6 @@
-# CasAndra frontend refresh — 6 September 2026
+# Historical record — CasAndra frontend refresh, 6 September 2026
+
+> **Archived.** These notes refer to the September interface. The [current browser guide](README.md) describes the candidate. Job-specific versions and checksums are now visible.
 
 The interface now uses a compact research workspace: analysis choices beside
 FASTA input on desktop, a single-column flow on mobile, and a consistent blue

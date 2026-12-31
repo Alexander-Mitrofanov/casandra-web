@@ -1,11 +1,13 @@
 {
   "name": "casandra-web",
-  "version": "1.0.0",
+  "version": "1.1.0-rc.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "check:publication": "python3 -I -B ../scripts/verify-publication.py --api tests/public-api",
+    "build:publication": "npm run check:publication && vite build --mode publication && npm run check:publication -- --dist dist",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"

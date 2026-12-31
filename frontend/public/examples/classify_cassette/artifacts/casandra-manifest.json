@@ -1,17 +1,17 @@
 {
-  "bundle_manifest_sha256": "966c4522d38585db6c3dbca14566aa25d520b7c165f487abe5f35845441eb1b3",
+  "bundle_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
   "files": {
     "cassette.json": {
       "sha256": "cd42bd372df9f51fdcc587e86ef5356d54d68390af0e23037bde8871acc35122",
       "size": 1892
     },
     "proteins.jsonl": {
-      "sha256": "3c48faabe1a02df6a009c05578cba4cf29784ac1b2fe69b7cb76e5a95081af94",
-      "size": 20247
+      "sha256": "f8c840fc87aba169de9cad2be40254363eb742fb8cc3197669f41b22425a6496",
+      "size": 20303
     },
     "run.json": {
-      "sha256": "6cc01c6948b9a8284f83d922c929afaa75e6d410f8dfa72a550fc85882b17421",
-      "size": 970
+      "sha256": "5acb1a520ef8366cd7312205251732a35409c1f86f3b2a283ef00fab1ee631b7",
+      "size": 966
     }
   },
   "schema_version": 1

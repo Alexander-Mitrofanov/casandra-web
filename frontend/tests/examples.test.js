@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import { loadExampleJob } from "../src/examples.js";
+import { validateExampleJob } from "../src/examples.js";
 import { exampleJob, examplePath, exampleText } from "./exampleFixtures.js";
 
 const root = resolve(process.cwd(), "public/examples");
@@ -113,45 +113,11 @@ describe("captured four-mode examples", () => {
 });
 
 function arraysOffCompleteJob() {
-  const summary = {
-    schema_version: "1.1.0",
-    analysis_mode: "complete_genome",
-    include_crispr_arrays: false,
-    overview: { crispr_array_count: 0 },
-    cassettes: [],
-    cas_proteins: [],
-    crispr_arrays: [],
-    detail_truncated: { crispr_arrays: false },
-    provenance: {
-      array_detection: { requested: false, status: "not_requested" },
-      array_overlay_role: "not_requested",
-      crispridentify_version: null,
-      crispridentify_version_attestation: null,
-    },
-  };
-  return {
-    status: "completed",
-    options: { analysis_mode: "complete_genome", include_crispr_arrays: false },
-    input: { filename: "input.fna" },
-    summary,
-    interactive_results: {
-      analysis_mode: "complete_genome",
-      sources: [{ id: "complete", length: 4 }],
-      features: [],
-      feature_counts: {},
-      summary: structuredClone(summary),
-    },
-    artifacts: [],
-  };
+  return exampleJob("complete_genome");
 }
 
 async function loadSyntheticExample(job) {
-  vi.stubGlobal("fetch", vi.fn(async () => ({
-    ok: true,
-    status: 200,
-    json: async () => job,
-  })));
-  return loadExampleJob("complete_genome");
+  return validateExampleJob("complete_genome", job);
 }
 
 describe("precomputed array-option validation", () => {

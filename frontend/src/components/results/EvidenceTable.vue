@@ -34,7 +34,7 @@ const tableId = useId();
             <tr :class="['evidence-data-row', { 'is-expanded': expanded === row.id }]">
               <component :is="columnIndex === 0 ? 'th' : 'td'" v-for="(column, columnIndex) in columns" :key="column.key" :scope="columnIndex === 0 ? 'row' : undefined" :class="[`evidence-cell-${column.kind || column.key}`, { numeric: column.numeric }]">
                 <span v-if="column.kind === 'pill'" :class="['prediction-pill', row.cells[column.key]?.tone]">{{ row.cells[column.key]?.text || '—' }}</span>
-                <span v-else-if="column.kind === 'strand'" class="strand" :aria-label="row.cells[column.key]?.accessible">{{ row.cells[column.key]?.text }}</span>
+                <span v-else-if="column.kind === 'strand'" class="strand" role="img" :aria-label="row.cells[column.key]?.accessible">{{ row.cells[column.key]?.text }}</span>
                 <span v-else-if="column.kind === 'families'" class="family-composition">{{ row.cells[column.key]?.items?.join(' · ') || '—' }}</span>
                 <span v-else>{{ row.cells[column.key]?.text ?? '—' }}</span>
                 <small v-if="row.cells[column.key]?.note" class="evidence-cell-note">{{ row.cells[column.key].note }}</small>

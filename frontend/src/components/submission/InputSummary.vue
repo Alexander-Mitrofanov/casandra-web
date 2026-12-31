@@ -11,6 +11,7 @@ const props = defineProps({
   limits: { type: Object, required: true },
   requestBytes: { type: Number, required: true },
   analysisMode: { type: String, required: true },
+  blocked: Boolean,
 });
 
 const protein = computed(() => isProteinAnalysis(props.analysisMode));
@@ -34,9 +35,9 @@ const limitIssues = computed(() => {
 
 <template>
   <aside class="input-summary" aria-labelledby="input-summary-heading">
-    <h3 id="input-summary-heading">Input check</h3>
-    <dl><div><dt>{{ protein ? 'Proteins' : 'Contigs' }}</dt><dd :class="{ bad: !recordsOk }">{{ inspection.recordCount.toLocaleString() }}</dd></div><div><dt>{{ protein ? 'Residues' : 'Bases' }}</dt><dd :class="{ bad: !basesOk || !recordBasesOk }">{{ protein ? readableResidues(inspection.baseCount) : readableBases(inspection.baseCount) }}</dd></div></dl>
+    <h2 id="input-summary-heading">Input check</h2>
+    <dl><div><dt>{{ protein ? 'Proteins' : 'Contigs' }}</dt><dd :class="{ bad: !recordsOk }">{{ inspection.limited ? '>' : '' }}{{ inspection.recordCount.toLocaleString() }}</dd></div><div><dt>{{ protein ? 'Residues' : 'Bases' }}</dt><dd :class="{ bad: !basesOk || !recordBasesOk }">{{ inspection.limited ? "—" : protein ? readableResidues(inspection.baseCount) : readableBases(inspection.baseCount) }}</dd></div></dl>
     <ul v-if="limitIssues.length" class="input-limit-issues" aria-label="Input limit problems"><li v-for="issue in limitIssues" :key="issue">{{ issue }}</li></ul>
-    <div v-if="ready" class="readiness-state ready"><AppIcon name="check" :size="17"/><strong>Ready</strong></div>
+    <div v-if="ready && !blocked" class="readiness-state ready"><AppIcon name="check" :size="17"/><strong>Ready</strong></div>
   </aside>
 </template>

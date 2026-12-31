@@ -1,20 +1,20 @@
 {
-  "bundle_manifest_sha256": "966c4522d38585db6c3dbca14566aa25d520b7c165f487abe5f35845441eb1b3",
+  "bundle_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
   "files": {
     "cas_proteins.tsv": {
-      "sha256": "11b6dae722d1ee40e2c34abf8e41434877814b8c7836ff68f77d60ffb3fd1839",
-      "size": 3579
+      "sha256": "4d64eab30b1c13707eef9075c60660646ee25db331f825ef42dfd3b2fdff25ae",
+      "size": 3125
     },
     "casandra.gff3": {
-      "sha256": "7b4ceb12c0ece214f9181a272f0d3389d78bc7320343de4884c8c93ad75a91d8",
-      "size": 5618
+      "sha256": "ff7ea176544dc6d1f0aa1ad026dabaf5156a19970f54786b14276b2e9f7f3903",
+      "size": 4955
     },
     "cassettes.jsonl": {
-      "sha256": "45b19912c2ecbc12132b7e099682ebabf5790512dc9c64b39f07e1f73c5050bc",
+      "sha256": "4e859d5a636b455af3f3b1783b6c604c3cbe219fc956ce8c43ba253a9bfd56c5",
       "size": 4620
     },
     "cassettes.tsv": {
-      "sha256": "30e6929df13912ce8077690641b86b3ab04169df44c5955e23ba2cd77395a561",
+      "sha256": "e91e45471ad64f90bf38aeed10055a538ea5076132987bd5477c59b9d1c3b144",
       "size": 427
     },
     "extraction/audit.json": {
@@ -30,36 +30,36 @@
       "size": 352714
     },
     "extraction/genes.jsonl": {
-      "sha256": "aa02ac001d8519fb679a477135be5b7d14071a8a9f54d887a888d3dfc09ba3fc",
-      "size": 4298347
+      "sha256": "38ff26e39e4c4b268b5b057d68c79c5847f767b6aa7638866431e524c5c03ade",
+      "size": 4040827
     },
     "extraction/manifest.json": {
-      "sha256": "a584cb0bff5c1c345be01fcaf4039736bcf9d4cd0825b96985402b2ac18466fe",
-      "size": 1441
+      "sha256": "b837df1557ce67c62c3495070c790e4e2fcadde00050ef14f59f057e69ae9fd0",
+      "size": 1295
     },
     "extraction/proteins.faa": {
-      "sha256": "a6403a101fdfe63509130e049201558776f56874822eaae005f1eb41b98a314b",
-      "size": 1150719
+      "sha256": "02ba3d2efd01250f7327807e8759cef7c0383709486b48bd54e93db13a360108",
+      "size": 893199
     },
     "protein_predictions.jsonl": {
-      "sha256": "f341a60e4a06357483f10e2e8636ce442172a2ec49490e6f55656e72a248f4b9",
-      "size": 7545027
+      "sha256": "c416ab2f60e88a8028a4424969bdccd29bb91f71434fd79701f4be6226207131",
+      "size": 7571427
     },
     "proteins.jsonl": {
-      "sha256": "59024cb6e3f1ea6d6dc7c837c8cb35171cc65a9c390e69d147530a8ed265b999",
-      "size": 11866462
+      "sha256": "c80ee5992f24efab10cb401865485293e2f9548bbeee1aeb4c45ebe61469e384",
+      "size": 11635342
     },
     "rejected_cassette_candidates.jsonl": {
-      "sha256": "c264d52534e0a72abf8315ccecd879c621030ec2053bb319a0f1ea2578e60b16",
-      "size": 17275
+      "sha256": "49eaa5c9c11b0c0ec05366fc28beb4f55abc39b8e8324b604247f96df51ee62e",
+      "size": 14337
     },
     "report.html": {
       "sha256": "d4e50a60715268430ce7bf455307cceb9fcab1deef475e948125b03e091f5dcd",
       "size": 745
     },
     "run.json": {
-      "sha256": "b427b8dc27b6fb28f6b135e5c23cbb2fe24aaeafacff2ef1716dcea68e3d584e",
-      "size": 1113
+      "sha256": "1da4165a0a1003414ef85b796eb99276d34e7cefc8bee32543d66d2b73170acb",
+      "size": 1653
     }
   },
   "schema_version": 5

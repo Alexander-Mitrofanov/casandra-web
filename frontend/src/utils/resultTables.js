@@ -66,7 +66,8 @@ export function cassetteEvidence(row, arraysRequested = false) {
     datum("Method", classificationMethodLabel(row.method)),
     datum("Method ID", row.method, { code: true }),
     datum("Classification score", score(row.confidence, row.confidence_is_probability)),
-    datum("Evidence gate", gateLabel(gate)),
+    datum("Evidence gate", gate == null && row.order_used_for_architecture === true && row.coordinates_available === false
+      ? "Not applied to ordered proteins" : gateLabel(gate)),
     ...(gate?.rule ? [datum("Gate rule", gate.rule, { code: true })] : []),
     ...(arraysRequested ? [datum("Nearest array", nearest?.array_id || "None reported", { code: Boolean(nearest?.array_id), note: nearest?.array_id ? `Distance: ${tableNumber(nearest.distance_bp)} bp. Coordinate proximity only.` : null })] : []),
   ];

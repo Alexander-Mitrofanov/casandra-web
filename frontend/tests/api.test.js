@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { release } from "../src/release.js";
 import { API_PREFIX, ApiError, createApiClient, normalizeApiBase } from "../src/api.js";
 
 const jsonResponse = (payload, status = 200) => ({
@@ -9,6 +10,11 @@ const jsonResponse = (payload, status = 200) => ({
 });
 
 describe("API client", () => {
+  it("checks the publication release on equivalent origins", () => {
+    expect(createApiClient(release.api_origin.toUpperCase() + ":443/").publication).toBe(true);
+    expect(createApiClient(release.api_origin + ".example.org").publication).toBe(false);
+  });
+
   it("uses the fixed CasAndra API prefix", () => {
     expect(API_PREFIX).toBe("/casandra/api/v1");
   });
@@ -34,6 +40,7 @@ describe("API client", () => {
     await client.submit(payload);
     expect(fetch).toHaveBeenCalledWith("https://api.example.org/casandra/api/v1/jobs", expect.objectContaining({
       method: "POST",
+      redirect: "error",
       credentials: "omit",
       referrerPolicy: "no-referrer",
       body: JSON.stringify(payload),

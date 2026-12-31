@@ -1,0 +1,7 @@
+{
+  "status": "ok",
+  "database": "ok",
+  "worker": "ok",
+  "service": "CasAndra Web",
+  "version": "0.2.0.dev3"
+}

@@ -121,9 +121,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 144524,
@@ -250,9 +250,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 419433,
@@ -404,9 +404,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 428440,
@@ -533,9 +533,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 520868,
@@ -662,141 +662,12 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 631466,
-      "strand": "+",
-      "subtype": null,
-      "translation_table": 11,
-      "type": null
-    },
-    {
-      "abstained_from_baseline_Cas_call": false,
-      "cas_family": "Cas4",
-      "cassette_id": null,
-      "class": null,
-      "contig_id": "NC_002737.2_complete_genome",
-      "core_original_prediction": {
-        "best_positive_profile": "C25_Cas4_3",
-        "cas_family": "Cas4",
-        "classification": {
-          "class": null,
-          "subtype": null,
-          "type": null
-        },
-        "evidence": {
-          "decision_threshold": 0.0,
-          "model_id": "casandra-kira-2026-09-15-full-v1-protein",
-          "positive_profile_required": true,
-          "profile_hits": 1,
-          "report_evalue": 1000.0,
-          "type_v_subtype_masked": false
-        },
-        "hard_negative_profile_score": -200.0,
-        "is_cas": true,
-        "positive_profile_score": 35.859230041503906,
-        "result": "Cas4",
-        "score_margin": 235.8592300415039,
-        "sequence_id": "casandra|contig=NC_002737.2_complete_genome|cds=000607|loc=634678-638310|strand=+",
-        "sequence_length": 1210,
-        "variant": null
-      },
-      "decision_status": "accepted",
-      "end": 638310,
-      "hard_negative_hit_present": false,
-      "hard_negative_profile_score": -200.0,
-      "hard_negative_score_interpretation": "No negative hit; stored sentinel is not observed negative evidence.",
-      "is_cas": true,
-      "partial_3prime": false,
-      "partial_5prime": false,
-      "profile": "C25_Cas4_3",
-      "profile_score": 35.859230041503906,
-      "protein_id": "casandra|contig=NC_002737.2_complete_genome|cds=000607|loc=634678-638310|strand=+",
-      "repair_evidence": {
-        "arm": "intersection",
-        "auxiliary_Z": 387,
-        "baseline_cas_family": "Cas4",
-        "baseline_classification": {
-          "class": null,
-          "subtype": null,
-          "type": null
-        },
-        "baseline_is_cas": true,
-        "baseline_result": "Cas4",
-        "candidate_id": "casandra-full361-v3-cap15-score_floor-2026-09-20-v1",
-        "confidence_probability": null,
-        "decision": {
-          "accepted": true,
-          "competing_hits": [],
-          "coverage_evaluable": true,
-          "max_hmm_or_query_coverage": 0.3826530612244898,
-          "notes": [],
-          "reasons": [
-            "gates_passed"
-          ],
-          "status": "accepted"
-        },
-        "hmm_coverage": 0.3826530612244898,
-        "inherited_combined_accepted": true,
-        "inherited_policy_evidence": {
-          "baseline_cas_family": "Cas4",
-          "baseline_classification": {
-            "class": null,
-            "subtype": null,
-            "type": null
-          },
-          "baseline_is_cas": true,
-          "confidence_probability": null,
-          "decision_reason": "profile_floor_pass",
-          "policy_id": "casandra-full361-v3-cap15-floor-2026-09-20-v1",
-          "scope": "experimental_development_candidate"
-        },
-        "inherited_reference_evidence": {
-          "Z": 370,
-          "baseline_cas_family": "Cas4",
-          "baseline_classification": {
-            "class": null,
-            "subtype": null,
-            "type": null
-          },
-          "baseline_is_cas": true,
-          "best_eligible_reference": null,
-          "confidence_probability": null,
-          "maximum_evalue": 1e-05,
-          "minimum_score_advantage": 10.0,
-          "policy_id": "targeted_exploratory",
-          "scope": "exploratory_reference_competition_development",
-          "score_advantage": null,
-          "veto": false
-        },
-        "new_stage_accepted": true,
-        "positive_profile": "C25_Cas4_3",
-        "query_coverage": 0.06363636363636363,
-        "scope": "local_research_candidate; abstentions count as missed positive recovery"
-      },
-      "result": "Cas4",
-      "score_interpretation": "Uncalibrated original-core evidence; the core margin and threshold do not determine the final specificity decision.",
-      "score_is_probability": false,
-      "score_margin": 235.8592300415039,
-      "score_scope": "original_core_before_specificity_overlay",
-      "search_spaces": {
-        "core": 361,
-        "inherited": 370,
-        "new": 387
-      },
-      "specificity_metadata": {
-        "confidence_probability": null,
-        "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
-        "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
-        "schema_version": 1
-      },
-      "start": 634678,
       "strand": "+",
       "subtype": null,
       "translation_table": 11,
@@ -920,9 +791,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 772399,
@@ -1049,9 +920,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 854751,
@@ -1178,9 +1049,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 858857,
@@ -1307,9 +1178,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 859753,
@@ -1317,135 +1188,6 @@
       "subtype": null,
       "translation_table": 11,
       "type": null
-    },
-    {
-      "abstained_from_baseline_Cas_call": false,
-      "cas_family": "Cas3",
-      "cassette_id": null,
-      "class": "1",
-      "contig_id": "NC_002737.2_complete_genome",
-      "core_original_prediction": {
-        "best_positive_profile": "C25_Cas3_1",
-        "cas_family": "Cas3",
-        "classification": {
-          "class": "1",
-          "subtype": null,
-          "type": "I"
-        },
-        "evidence": {
-          "decision_threshold": 0.0,
-          "model_id": "casandra-kira-2026-09-15-full-v1-protein",
-          "positive_profile_required": true,
-          "profile_hits": 2,
-          "report_evalue": 1000.0,
-          "type_v_subtype_masked": false
-        },
-        "hard_negative_profile_score": -200.0,
-        "is_cas": true,
-        "positive_profile_score": 25.899169921875,
-        "result": "Cas3",
-        "score_margin": 225.899169921875,
-        "sequence_id": "casandra|contig=NC_002737.2_complete_genome|cds=001063|loc=1091216-1093207|strand=-",
-        "sequence_length": 663,
-        "variant": null
-      },
-      "decision_status": "accepted",
-      "end": 1093207,
-      "hard_negative_hit_present": false,
-      "hard_negative_profile_score": -200.0,
-      "hard_negative_score_interpretation": "No negative hit; stored sentinel is not observed negative evidence.",
-      "is_cas": true,
-      "partial_3prime": false,
-      "partial_5prime": false,
-      "profile": "C25_Cas3_1",
-      "profile_score": 25.899169921875,
-      "protein_id": "casandra|contig=NC_002737.2_complete_genome|cds=001063|loc=1091216-1093207|strand=-",
-      "repair_evidence": {
-        "arm": "intersection",
-        "auxiliary_Z": 387,
-        "baseline_cas_family": "Cas3",
-        "baseline_classification": {
-          "class": "1",
-          "subtype": null,
-          "type": "I"
-        },
-        "baseline_is_cas": true,
-        "baseline_result": "Cas3",
-        "candidate_id": "casandra-full361-v3-cap15-score_floor-2026-09-20-v1",
-        "confidence_probability": null,
-        "decision": {
-          "accepted": true,
-          "competing_hits": [],
-          "coverage_evaluable": true,
-          "max_hmm_or_query_coverage": 0.17511520737327188,
-          "notes": [],
-          "reasons": [
-            "gates_passed"
-          ],
-          "status": "accepted"
-        },
-        "hmm_coverage": 0.17511520737327188,
-        "inherited_combined_accepted": true,
-        "inherited_policy_evidence": {
-          "baseline_cas_family": "Cas3",
-          "baseline_classification": {
-            "class": "1",
-            "subtype": null,
-            "type": "I"
-          },
-          "baseline_is_cas": true,
-          "confidence_probability": null,
-          "decision_reason": "profile_floor_pass",
-          "policy_id": "casandra-full361-v3-cap15-floor-2026-09-20-v1",
-          "scope": "experimental_development_candidate"
-        },
-        "inherited_reference_evidence": {
-          "Z": 370,
-          "baseline_cas_family": "Cas3",
-          "baseline_classification": {
-            "class": "1",
-            "subtype": null,
-            "type": "I"
-          },
-          "baseline_is_cas": true,
-          "best_eligible_reference": null,
-          "confidence_probability": null,
-          "maximum_evalue": 1e-05,
-          "minimum_score_advantage": 10.0,
-          "policy_id": "targeted_exploratory",
-          "scope": "exploratory_reference_competition_development",
-          "score_advantage": null,
-          "veto": false
-        },
-        "new_stage_accepted": true,
-        "positive_profile": "C25_Cas3_1",
-        "query_coverage": 0.1568627450980392,
-        "scope": "local_research_candidate; abstentions count as missed positive recovery"
-      },
-      "result": "Cas3",
-      "score_interpretation": "Uncalibrated original-core evidence; the core margin and threshold do not determine the final specificity decision.",
-      "score_is_probability": false,
-      "score_margin": 225.899169921875,
-      "score_scope": "original_core_before_specificity_overlay",
-      "search_spaces": {
-        "core": 361,
-        "inherited": 370,
-        "new": 387
-      },
-      "specificity_metadata": {
-        "confidence_probability": null,
-        "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
-        "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
-        "schema_version": 1
-      },
-      "start": 1091216,
-      "strand": "-",
-      "subtype": null,
-      "translation_table": 11,
-      "type": "I"
     },
     {
       "abstained_from_baseline_Cas_call": false,
@@ -1565,9 +1307,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1120809,
@@ -1575,135 +1317,6 @@
       "subtype": null,
       "translation_table": 11,
       "type": null
-    },
-    {
-      "abstained_from_baseline_Cas_call": false,
-      "cas_family": "Cas3",
-      "cassette_id": null,
-      "class": "1",
-      "contig_id": "NC_002737.2_complete_genome",
-      "core_original_prediction": {
-        "best_positive_profile": "C25_Cas3_1",
-        "cas_family": "Cas3",
-        "classification": {
-          "class": "1",
-          "subtype": null,
-          "type": "I"
-        },
-        "evidence": {
-          "decision_threshold": 0.0,
-          "model_id": "casandra-kira-2026-09-15-full-v1-protein",
-          "positive_profile_required": true,
-          "profile_hits": 1,
-          "report_evalue": 1000.0,
-          "type_v_subtype_masked": false
-        },
-        "hard_negative_profile_score": -200.0,
-        "is_cas": true,
-        "positive_profile_score": 17.668277740478516,
-        "result": "Cas3",
-        "score_margin": 217.66827774047852,
-        "sequence_id": "casandra|contig=NC_002737.2_complete_genome|cds=001100|loc=1130854-1132524|strand=-",
-        "sequence_length": 556,
-        "variant": null
-      },
-      "decision_status": "accepted",
-      "end": 1132524,
-      "hard_negative_hit_present": false,
-      "hard_negative_profile_score": -200.0,
-      "hard_negative_score_interpretation": "No negative hit; stored sentinel is not observed negative evidence.",
-      "is_cas": true,
-      "partial_3prime": false,
-      "partial_5prime": false,
-      "profile": "C25_Cas3_1",
-      "profile_score": 17.668277740478516,
-      "protein_id": "casandra|contig=NC_002737.2_complete_genome|cds=001100|loc=1130854-1132524|strand=-",
-      "repair_evidence": {
-        "arm": "intersection",
-        "auxiliary_Z": 387,
-        "baseline_cas_family": "Cas3",
-        "baseline_classification": {
-          "class": "1",
-          "subtype": null,
-          "type": "I"
-        },
-        "baseline_is_cas": true,
-        "baseline_result": "Cas3",
-        "candidate_id": "casandra-full361-v3-cap15-score_floor-2026-09-20-v1",
-        "confidence_probability": null,
-        "decision": {
-          "accepted": true,
-          "competing_hits": [],
-          "coverage_evaluable": true,
-          "max_hmm_or_query_coverage": 0.0683453237410072,
-          "notes": [],
-          "reasons": [
-            "gates_passed"
-          ],
-          "status": "accepted"
-        },
-        "hmm_coverage": 0.06144393241167435,
-        "inherited_combined_accepted": true,
-        "inherited_policy_evidence": {
-          "baseline_cas_family": "Cas3",
-          "baseline_classification": {
-            "class": "1",
-            "subtype": null,
-            "type": "I"
-          },
-          "baseline_is_cas": true,
-          "confidence_probability": null,
-          "decision_reason": "profile_floor_pass",
-          "policy_id": "casandra-full361-v3-cap15-floor-2026-09-20-v1",
-          "scope": "experimental_development_candidate"
-        },
-        "inherited_reference_evidence": {
-          "Z": 370,
-          "baseline_cas_family": "Cas3",
-          "baseline_classification": {
-            "class": "1",
-            "subtype": null,
-            "type": "I"
-          },
-          "baseline_is_cas": true,
-          "best_eligible_reference": null,
-          "confidence_probability": null,
-          "maximum_evalue": 1e-05,
-          "minimum_score_advantage": 10.0,
-          "policy_id": "targeted_exploratory",
-          "scope": "exploratory_reference_competition_development",
-          "score_advantage": null,
-          "veto": false
-        },
-        "new_stage_accepted": true,
-        "positive_profile": "C25_Cas3_1",
-        "query_coverage": 0.0683453237410072,
-        "scope": "local_research_candidate; abstentions count as missed positive recovery"
-      },
-      "result": "Cas3",
-      "score_interpretation": "Uncalibrated original-core evidence; the core margin and threshold do not determine the final specificity decision.",
-      "score_is_probability": false,
-      "score_margin": 217.66827774047852,
-      "score_scope": "original_core_before_specificity_overlay",
-      "search_spaces": {
-        "core": 361,
-        "inherited": 370,
-        "new": 387
-      },
-      "specificity_metadata": {
-        "confidence_probability": null,
-        "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
-        "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
-        "schema_version": 1
-      },
-      "start": 1130854,
-      "strand": "-",
-      "subtype": null,
-      "translation_table": 11,
-      "type": "I"
     },
     {
       "abstained_from_baseline_Cas_call": false,
@@ -1823,9 +1436,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1215006,
@@ -1837,7 +1450,7 @@
     {
       "abstained_from_baseline_Cas_call": false,
       "cas_family": "Cas2",
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1283879-1291892",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1283879-1291892",
       "class": null,
       "contig_id": "NC_002737.2_complete_genome",
       "core_original_prediction": {
@@ -1952,9 +1565,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1283879,
@@ -1966,7 +1579,7 @@
     {
       "abstained_from_baseline_Cas_call": false,
       "cas_family": "Cas1",
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1283879-1291892",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1283879-1291892",
       "class": null,
       "contig_id": "NC_002737.2_complete_genome",
       "core_original_prediction": {
@@ -2081,9 +1694,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1284183,
@@ -2095,7 +1708,7 @@
     {
       "abstained_from_baseline_Cas_call": false,
       "cas_family": "Cas4",
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1283879-1291892",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1283879-1291892",
       "class": null,
       "contig_id": "NC_002737.2_complete_genome",
       "core_original_prediction": {
@@ -2210,9 +1823,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1285205,
@@ -2224,7 +1837,7 @@
     {
       "abstained_from_baseline_Cas_call": false,
       "cas_family": "Cas7",
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1283879-1291892",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1283879-1291892",
       "class": "1",
       "contig_id": "NC_002737.2_complete_genome",
       "core_original_prediction": {
@@ -2339,9 +1952,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1285881,
@@ -2353,7 +1966,7 @@
     {
       "abstained_from_baseline_Cas_call": false,
       "cas_family": "Cas8c",
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1283879-1291892",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1283879-1291892",
       "class": "1",
       "contig_id": "NC_002737.2_complete_genome",
       "core_original_prediction": {
@@ -2468,9 +2081,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1286734,
@@ -2482,7 +2095,7 @@
     {
       "abstained_from_baseline_Cas_call": false,
       "cas_family": "Cas5",
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1283879-1291892",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1283879-1291892",
       "class": "1",
       "contig_id": "NC_002737.2_complete_genome",
       "core_original_prediction": {
@@ -2597,9 +2210,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1288629,
@@ -2611,7 +2224,7 @@
     {
       "abstained_from_baseline_Cas_call": false,
       "cas_family": "Cas3",
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1283879-1291892",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1283879-1291892",
       "class": "1",
       "contig_id": "NC_002737.2_complete_genome",
       "core_original_prediction": {
@@ -2726,9 +2339,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1289490,
@@ -2857,9 +2470,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1434128,
@@ -2986,9 +2599,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1584927,
@@ -3033,7 +2646,7 @@
         "casandra|contig=NC_002737.2_complete_genome|cds=001268|loc=1288629-1289357|strand=-",
         "casandra|contig=NC_002737.2_complete_genome|cds=001269|loc=1289490-1291892|strand=-"
       ],
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1283879-1291892",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1283879-1291892",
       "class": "1",
       "confidence": 1.0,
       "confidence_is_probability": false,
@@ -3066,15 +2679,15 @@
   },
   "include_crispr_arrays": false,
   "overview": {
-    "abstained_protein_count": 32,
+    "abstained_protein_count": 35,
     "baseline_negative_protein_count": 1721,
-    "cas_protein_count": 23,
+    "cas_protein_count": 20,
     "cassette_count": 2,
     "contig_count": 1,
     "crispr_array_count": 0,
     "gene_count": 1776,
     "total_bases": 1852433,
-    "wall_seconds": 3.8331751480000094
+    "wall_seconds": 4.672264794819057
   },
   "provenance": {
     "array_detection": {
@@ -3082,10 +2695,10 @@
       "status": "not_requested"
     },
     "array_overlay_role": "not_requested",
-    "casandra_bundle_id": "casandra-full361-v3-cap15-2026-09-20-v1",
+    "casandra_bundle_id": "casandra-cap15-residual-2026-11-20-v1",
     "casandra_bundle_role": "local_successor_candidate",
-    "casandra_manifest_sha256": "966c4522d38585db6c3dbca14566aa25d520b7c165f487abe5f35845441eb1b3",
-    "casandra_program_version": "0.3.0.dev2",
+    "casandra_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
+    "casandra_program_version": "0.3.0.dev5",
     "casandra_schema_version": 5,
     "crispridentify_version": null,
     "crispridentify_version_attestation": null,
@@ -3109,8 +2722,8 @@
   "schema_version": "1.2.0",
   "sequence_results": [
     {
-      "cas_gene_count": 23,
-      "cas_protein_count": 23,
+      "cas_gene_count": 20,
+      "cas_protein_count": 20,
       "cassette_count": 2,
       "gene_count": 1776,
       "length_bp": 1852433,
@@ -3118,24 +2731,24 @@
     }
   ],
   "specificity_decisions": {
-    "abstained_count": 32,
+    "abstained_count": 35,
     "baseline_negative_count": 1721,
     "interpretation": "Supported calls, original-core negatives and withheld original-core calls are separate outcomes. Withheld evidence is not an accepted protein or locus.",
     "status_counts": {
-      "accepted": 23,
+      "accepted": 20,
       "baseline_negative": 1721,
       "inherited_combined_rejection": 11,
       "insufficient_profile_support": 13,
-      "uncertain_Cas_association": 8
+      "uncertain_Cas_association": 11
     },
-    "supported_count": 23
+    "supported_count": 20
   },
   "warnings": [
     "CasAndra margins, profile scores, and cassette confidence values are evidence scores, not calibrated probabilities.",
     "Coordinates are 1-based, end-inclusive, and shown in source-forward order; strand is reported separately.",
     "Original-core margins and stored missing-negative sentinel values are not calibrated confidence or final specificity thresholds. Full raw evidence and withheld cassette candidates are available in the downloads."
   ],
-  "withheld_cassette_candidate_count": 12,
+  "withheld_cassette_candidate_count": 10,
   "withheld_cassette_candidates": [
     {
       "cas_gene_count": 1,
@@ -3318,14 +2931,13 @@
       "start_1based": 520868
     },
     {
-      "cas_gene_count": 2,
+      "cas_gene_count": 1,
       "cas_protein_ids": [
-        "casandra|contig=NC_002737.2_complete_genome|cds=000606|loc=631466-634681|strand=+",
-        "casandra|contig=NC_002737.2_complete_genome|cds=000607|loc=634678-638310|strand=+"
+        "casandra|contig=NC_002737.2_complete_genome|cds=000606|loc=631466-634681|strand=+"
       ],
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0005|loc=631466-638310",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0005|loc=631466-634681",
       "contig_id": "NC_002737.2_complete_genome",
-      "end_1based_inclusive": 638310,
+      "end_1based_inclusive": 634681,
       "final_classification": {
         "class": null,
         "confidence": 0.0,
@@ -3401,52 +3013,9 @@
     {
       "cas_gene_count": 1,
       "cas_protein_ids": [
-        "casandra|contig=NC_002737.2_complete_genome|cds=001063|loc=1091216-1093207|strand=-"
-      ],
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0008|loc=1091216-1093207",
-      "contig_id": "NC_002737.2_complete_genome",
-      "end_1based_inclusive": 1093207,
-      "final_classification": {
-        "class": "1",
-        "confidence": 0.0,
-        "direct_profile_result": {
-          "abstained_subtype": false,
-          "class": "1",
-          "confidence": {
-            "class_vote_fraction": 1.0,
-            "subtype_vote_fraction": 0.0,
-            "type_vote_fraction": 1.0
-          },
-          "raw_subtype_winner": null,
-          "subtype": null,
-          "subtype_supporting_proteins": [],
-          "type": "I",
-          "votes": {
-            "class": {
-              "1": 25.899169921875
-            },
-            "subtype": {},
-            "type": {
-              "I": 25.899169921875
-            }
-          }
-        },
-        "method": "direct_profile_aggregation",
-        "subtype": null,
-        "type": "I"
-      },
-      "genome_evidence_gate": {
-        "accepted": false,
-        "rule": "no_supported_subtype"
-      },
-      "start_1based": 1091216
-    },
-    {
-      "cas_gene_count": 1,
-      "cas_protein_ids": [
         "casandra|contig=NC_002737.2_complete_genome|cds=001093|loc=1120809-1122092|strand=-"
       ],
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0009|loc=1120809-1122092",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0008|loc=1120809-1122092",
       "contig_id": "NC_002737.2_complete_genome",
       "end_1based_inclusive": 1122092,
       "final_classification": {
@@ -3483,52 +3052,9 @@
     {
       "cas_gene_count": 1,
       "cas_protein_ids": [
-        "casandra|contig=NC_002737.2_complete_genome|cds=001100|loc=1130854-1132524|strand=-"
-      ],
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0010|loc=1130854-1132524",
-      "contig_id": "NC_002737.2_complete_genome",
-      "end_1based_inclusive": 1132524,
-      "final_classification": {
-        "class": "1",
-        "confidence": 0.0,
-        "direct_profile_result": {
-          "abstained_subtype": false,
-          "class": "1",
-          "confidence": {
-            "class_vote_fraction": 1.0,
-            "subtype_vote_fraction": 0.0,
-            "type_vote_fraction": 1.0
-          },
-          "raw_subtype_winner": null,
-          "subtype": null,
-          "subtype_supporting_proteins": [],
-          "type": "I",
-          "votes": {
-            "class": {
-              "1": 17.668277740478516
-            },
-            "subtype": {},
-            "type": {
-              "I": 17.668277740478516
-            }
-          }
-        },
-        "method": "direct_profile_aggregation",
-        "subtype": null,
-        "type": "I"
-      },
-      "genome_evidence_gate": {
-        "accepted": false,
-        "rule": "no_supported_subtype"
-      },
-      "start_1based": 1130854
-    },
-    {
-      "cas_gene_count": 1,
-      "cas_protein_ids": [
         "casandra|contig=NC_002737.2_complete_genome|cds=001188|loc=1215006-1215803|strand=-"
       ],
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0011|loc=1215006-1215803",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0009|loc=1215006-1215803",
       "contig_id": "NC_002737.2_complete_genome",
       "end_1based_inclusive": 1215803,
       "final_classification": {
@@ -3567,7 +3093,7 @@
       "cas_protein_ids": [
         "casandra|contig=NC_002737.2_complete_genome|cds=001396|loc=1434128-1434484|strand=+"
       ],
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0013|loc=1434128-1434484",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0011|loc=1434128-1434484",
       "contig_id": "NC_002737.2_complete_genome",
       "end_1based_inclusive": 1434484,
       "final_classification": {
@@ -3614,7 +3140,7 @@
       "cas_protein_ids": [
         "casandra|contig=NC_002737.2_complete_genome|cds=001533|loc=1584927-1587905|strand=+"
       ],
-      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0014|loc=1584927-1587905",
+      "cassette_id": "casandra|contig=NC_002737.2_complete_genome|cassette=0012|loc=1584927-1587905",
       "contig_id": "NC_002737.2_complete_genome",
       "end_1based_inclusive": 1587905,
       "final_classification": {
@@ -3780,9 +3306,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 5237,
@@ -3906,9 +3432,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 30545,
@@ -4032,9 +3558,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 128395,
@@ -4158,9 +3684,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 186985,
@@ -4284,9 +3810,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 229757,
@@ -4410,9 +3936,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 231018,
@@ -4536,9 +4062,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 233053,
@@ -4662,9 +4188,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 386480,
@@ -4788,9 +4314,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 524918,
@@ -4925,12 +4451,161 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 537567,
+      "strand": "+",
+      "subtype": null,
+      "type": null
+    },
+    {
+      "abstained_from_baseline_Cas_call": true,
+      "cas_family": null,
+      "class": null,
+      "contig_id": "NC_002737.2_complete_genome",
+      "core_original_prediction": {
+        "best_positive_profile": "C25_Cas4_3",
+        "cas_family": "Cas4",
+        "classification": {
+          "class": null,
+          "subtype": null,
+          "type": null
+        },
+        "evidence": {
+          "decision_threshold": 0.0,
+          "model_id": "casandra-kira-2026-09-15-full-v1-protein",
+          "positive_profile_required": true,
+          "profile_hits": 1,
+          "report_evalue": 1000.0,
+          "type_v_subtype_masked": false
+        },
+        "hard_negative_profile_score": -200.0,
+        "is_cas": true,
+        "positive_profile_score": 35.859230041503906,
+        "result": "Cas4",
+        "score_margin": 235.8592300415039,
+        "sequence_id": "casandra|contig=NC_002737.2_complete_genome|cds=000607|loc=634678-638310|strand=+",
+        "sequence_length": 1210,
+        "variant": null
+      },
+      "decision_status": "uncertain_Cas_association",
+      "end": 638310,
+      "hard_negative_hit_present": false,
+      "hard_negative_profile_score": -200.0,
+      "hard_negative_score_interpretation": "No negative hit; stored sentinel is not observed negative evidence.",
+      "is_cas": false,
+      "profile": "C25_Cas4_3",
+      "profile_score": 35.859230041503906,
+      "protein_id": "casandra|contig=NC_002737.2_complete_genome|cds=000607|loc=634678-638310|strand=+",
+      "repair_evidence": {
+        "arm": "intersection",
+        "auxiliary_Z": 387,
+        "baseline_cas_family": "Cas4",
+        "baseline_classification": {
+          "class": null,
+          "subtype": null,
+          "type": null
+        },
+        "baseline_is_cas": true,
+        "baseline_result": "Cas4",
+        "candidate_id": "casandra-full361-v3-cap15-score_floor-2026-09-20-v1",
+        "confidence_probability": null,
+        "decision": {
+          "accepted": false,
+          "reasons": [
+            "full_length_trusted_alternative_explains_Cas_alignment"
+          ],
+          "status": "uncertain_Cas_association"
+        },
+        "decision_before_trusted_competition": {
+          "accepted": true,
+          "competing_hits": [],
+          "coverage_evaluable": true,
+          "max_hmm_or_query_coverage": 0.3826530612244898,
+          "notes": [],
+          "reasons": [
+            "gates_passed"
+          ],
+          "status": "accepted"
+        },
+        "hmm_coverage": 0.3826530612244898,
+        "inherited_combined_accepted": true,
+        "inherited_policy_evidence": {
+          "baseline_cas_family": "Cas4",
+          "baseline_classification": {
+            "class": null,
+            "subtype": null,
+            "type": null
+          },
+          "baseline_is_cas": true,
+          "confidence_probability": null,
+          "decision_reason": "profile_floor_pass",
+          "policy_id": "casandra-full361-v3-cap15-floor-2026-09-20-v1",
+          "scope": "experimental_development_candidate"
+        },
+        "inherited_reference_evidence": {
+          "Z": 370,
+          "baseline_cas_family": "Cas4",
+          "baseline_classification": {
+            "class": null,
+            "subtype": null,
+            "type": null
+          },
+          "baseline_is_cas": true,
+          "best_eligible_reference": null,
+          "confidence_probability": null,
+          "maximum_evalue": 1e-05,
+          "minimum_score_advantage": 10.0,
+          "policy_id": "targeted_exploratory",
+          "scope": "exploratory_reference_competition_development",
+          "score_advantage": null,
+          "veto": false
+        },
+        "new_stage_accepted": true,
+        "positive_profile": "C25_Cas4_3",
+        "query_coverage": 0.06363636363636363,
+        "scope": "local_research_candidate; abstentions count as missed positive recovery",
+        "trusted_competition": [
+          {
+            "accession": "TIGR02785.1",
+            "cas_domains": 1,
+            "domain_score": 967.4979248046875,
+            "explains_cas_domains": true,
+            "hmm_coverage": 0.9262560777957861,
+            "min_cas_domain_overlap": 0.9324324324324325,
+            "name": "addA_Gpos",
+            "native_cutoff": "TC",
+            "query_coverage": 0.9446280991735537,
+            "score": 971.2410888671875,
+            "target_from": 29,
+            "target_to": 1203
+          }
+        ]
+      },
+      "residue_count": 1210,
+      "result": "no cas",
+      "score_interpretation": "Uncalibrated original-core evidence; the core margin and threshold do not determine the final specificity decision.",
+      "score_is_probability": false,
+      "score_margin": 235.8592300415039,
+      "score_scope": "original_core_before_specificity_overlay",
+      "search_spaces": {
+        "core": 361,
+        "inherited": 370,
+        "new": 387
+      },
+      "specificity_metadata": {
+        "confidence_probability": null,
+        "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
+        "live_deployment_approved": false,
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
+        "schema_version": 1
+      },
+      "start": 634678,
       "strand": "+",
       "subtype": null,
       "type": null
@@ -5061,9 +4736,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 767069,
@@ -5212,9 +4887,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 829386,
@@ -5338,9 +5013,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 847779,
@@ -5464,13 +5139,311 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 867262,
       "strand": "+",
+      "subtype": null,
+      "type": null
+    },
+    {
+      "abstained_from_baseline_Cas_call": true,
+      "cas_family": null,
+      "class": null,
+      "contig_id": "NC_002737.2_complete_genome",
+      "core_original_prediction": {
+        "best_positive_profile": "C25_Cas3_1",
+        "cas_family": "Cas3",
+        "classification": {
+          "class": "1",
+          "subtype": null,
+          "type": "I"
+        },
+        "evidence": {
+          "decision_threshold": 0.0,
+          "model_id": "casandra-kira-2026-09-15-full-v1-protein",
+          "positive_profile_required": true,
+          "profile_hits": 2,
+          "report_evalue": 1000.0,
+          "type_v_subtype_masked": false
+        },
+        "hard_negative_profile_score": -200.0,
+        "is_cas": true,
+        "positive_profile_score": 25.899169921875,
+        "result": "Cas3",
+        "score_margin": 225.899169921875,
+        "sequence_id": "casandra|contig=NC_002737.2_complete_genome|cds=001063|loc=1091216-1093207|strand=-",
+        "sequence_length": 663,
+        "variant": null
+      },
+      "decision_status": "uncertain_Cas_association",
+      "end": 1093207,
+      "hard_negative_hit_present": false,
+      "hard_negative_profile_score": -200.0,
+      "hard_negative_score_interpretation": "No negative hit; stored sentinel is not observed negative evidence.",
+      "is_cas": false,
+      "profile": "C25_Cas3_1",
+      "profile_score": 25.899169921875,
+      "protein_id": "casandra|contig=NC_002737.2_complete_genome|cds=001063|loc=1091216-1093207|strand=-",
+      "repair_evidence": {
+        "arm": "intersection",
+        "auxiliary_Z": 387,
+        "baseline_cas_family": "Cas3",
+        "baseline_classification": {
+          "class": "1",
+          "subtype": null,
+          "type": "I"
+        },
+        "baseline_is_cas": true,
+        "baseline_result": "Cas3",
+        "candidate_id": "casandra-full361-v3-cap15-score_floor-2026-09-20-v1",
+        "confidence_probability": null,
+        "decision": {
+          "accepted": false,
+          "reasons": [
+            "full_length_trusted_alternative_explains_Cas_alignment"
+          ],
+          "status": "uncertain_Cas_association"
+        },
+        "decision_before_trusted_competition": {
+          "accepted": true,
+          "competing_hits": [],
+          "coverage_evaluable": true,
+          "max_hmm_or_query_coverage": 0.17511520737327188,
+          "notes": [],
+          "reasons": [
+            "gates_passed"
+          ],
+          "status": "accepted"
+        },
+        "hmm_coverage": 0.17511520737327188,
+        "inherited_combined_accepted": true,
+        "inherited_policy_evidence": {
+          "baseline_cas_family": "Cas3",
+          "baseline_classification": {
+            "class": "1",
+            "subtype": null,
+            "type": "I"
+          },
+          "baseline_is_cas": true,
+          "confidence_probability": null,
+          "decision_reason": "profile_floor_pass",
+          "policy_id": "casandra-full361-v3-cap15-floor-2026-09-20-v1",
+          "scope": "experimental_development_candidate"
+        },
+        "inherited_reference_evidence": {
+          "Z": 370,
+          "baseline_cas_family": "Cas3",
+          "baseline_classification": {
+            "class": "1",
+            "subtype": null,
+            "type": "I"
+          },
+          "baseline_is_cas": true,
+          "best_eligible_reference": null,
+          "confidence_probability": null,
+          "maximum_evalue": 1e-05,
+          "minimum_score_advantage": 10.0,
+          "policy_id": "targeted_exploratory",
+          "scope": "exploratory_reference_competition_development",
+          "score_advantage": null,
+          "veto": false
+        },
+        "new_stage_accepted": true,
+        "positive_profile": "C25_Cas3_1",
+        "query_coverage": 0.1568627450980392,
+        "scope": "local_research_candidate; abstentions count as missed positive recovery",
+        "trusted_competition": [
+          {
+            "accession": "NF003673.1",
+            "cas_domains": 4,
+            "domain_score": 1094.64111328125,
+            "explains_cas_domains": true,
+            "hmm_coverage": 0.9938744257274119,
+            "min_cas_domain_overlap": 1.0,
+            "name": "PRK05298.1",
+            "native_cutoff": "TC",
+            "query_coverage": 0.9788838612368024,
+            "score": 1094.832275390625,
+            "target_from": 10,
+            "target_to": 660
+          }
+        ]
+      },
+      "residue_count": 663,
+      "result": "no cas",
+      "score_interpretation": "Uncalibrated original-core evidence; the core margin and threshold do not determine the final specificity decision.",
+      "score_is_probability": false,
+      "score_margin": 225.899169921875,
+      "score_scope": "original_core_before_specificity_overlay",
+      "search_spaces": {
+        "core": 361,
+        "inherited": 370,
+        "new": 387
+      },
+      "specificity_metadata": {
+        "confidence_probability": null,
+        "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
+        "live_deployment_approved": false,
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
+        "schema_version": 1
+      },
+      "start": 1091216,
+      "strand": "-",
+      "subtype": null,
+      "type": null
+    },
+    {
+      "abstained_from_baseline_Cas_call": true,
+      "cas_family": null,
+      "class": null,
+      "contig_id": "NC_002737.2_complete_genome",
+      "core_original_prediction": {
+        "best_positive_profile": "C25_Cas3_1",
+        "cas_family": "Cas3",
+        "classification": {
+          "class": "1",
+          "subtype": null,
+          "type": "I"
+        },
+        "evidence": {
+          "decision_threshold": 0.0,
+          "model_id": "casandra-kira-2026-09-15-full-v1-protein",
+          "positive_profile_required": true,
+          "profile_hits": 1,
+          "report_evalue": 1000.0,
+          "type_v_subtype_masked": false
+        },
+        "hard_negative_profile_score": -200.0,
+        "is_cas": true,
+        "positive_profile_score": 17.668277740478516,
+        "result": "Cas3",
+        "score_margin": 217.66827774047852,
+        "sequence_id": "casandra|contig=NC_002737.2_complete_genome|cds=001100|loc=1130854-1132524|strand=-",
+        "sequence_length": 556,
+        "variant": null
+      },
+      "decision_status": "uncertain_Cas_association",
+      "end": 1132524,
+      "hard_negative_hit_present": false,
+      "hard_negative_profile_score": -200.0,
+      "hard_negative_score_interpretation": "No negative hit; stored sentinel is not observed negative evidence.",
+      "is_cas": false,
+      "profile": "C25_Cas3_1",
+      "profile_score": 17.668277740478516,
+      "protein_id": "casandra|contig=NC_002737.2_complete_genome|cds=001100|loc=1130854-1132524|strand=-",
+      "repair_evidence": {
+        "arm": "intersection",
+        "auxiliary_Z": 387,
+        "baseline_cas_family": "Cas3",
+        "baseline_classification": {
+          "class": "1",
+          "subtype": null,
+          "type": "I"
+        },
+        "baseline_is_cas": true,
+        "baseline_result": "Cas3",
+        "candidate_id": "casandra-full361-v3-cap15-score_floor-2026-09-20-v1",
+        "confidence_probability": null,
+        "decision": {
+          "accepted": false,
+          "reasons": [
+            "full_length_trusted_alternative_explains_Cas_alignment"
+          ],
+          "status": "uncertain_Cas_association"
+        },
+        "decision_before_trusted_competition": {
+          "accepted": true,
+          "competing_hits": [],
+          "coverage_evaluable": true,
+          "max_hmm_or_query_coverage": 0.0683453237410072,
+          "notes": [],
+          "reasons": [
+            "gates_passed"
+          ],
+          "status": "accepted"
+        },
+        "hmm_coverage": 0.06144393241167435,
+        "inherited_combined_accepted": true,
+        "inherited_policy_evidence": {
+          "baseline_cas_family": "Cas3",
+          "baseline_classification": {
+            "class": "1",
+            "subtype": null,
+            "type": "I"
+          },
+          "baseline_is_cas": true,
+          "confidence_probability": null,
+          "decision_reason": "profile_floor_pass",
+          "policy_id": "casandra-full361-v3-cap15-floor-2026-09-20-v1",
+          "scope": "experimental_development_candidate"
+        },
+        "inherited_reference_evidence": {
+          "Z": 370,
+          "baseline_cas_family": "Cas3",
+          "baseline_classification": {
+            "class": "1",
+            "subtype": null,
+            "type": "I"
+          },
+          "baseline_is_cas": true,
+          "best_eligible_reference": null,
+          "confidence_probability": null,
+          "maximum_evalue": 1e-05,
+          "minimum_score_advantage": 10.0,
+          "policy_id": "targeted_exploratory",
+          "scope": "exploratory_reference_competition_development",
+          "score_advantage": null,
+          "veto": false
+        },
+        "new_stage_accepted": true,
+        "positive_profile": "C25_Cas3_1",
+        "query_coverage": 0.0683453237410072,
+        "scope": "local_research_candidate; abstentions count as missed positive recovery",
+        "trusted_competition": [
+          {
+            "accession": "NF004046.1",
+            "cas_domains": 2,
+            "domain_score": 703.85498046875,
+            "explains_cas_domains": true,
+            "hmm_coverage": 0.9682539682539683,
+            "min_cas_domain_overlap": 1.0,
+            "name": "PRK05563.1",
+            "native_cutoff": "TC",
+            "query_coverage": 0.987410071942446,
+            "score": 704.0678100585938,
+            "target_from": 1,
+            "target_to": 552
+          }
+        ]
+      },
+      "residue_count": 556,
+      "result": "no cas",
+      "score_interpretation": "Uncalibrated original-core evidence; the core margin and threshold do not determine the final specificity decision.",
+      "score_is_probability": false,
+      "score_margin": 217.66827774047852,
+      "score_scope": "original_core_before_specificity_overlay",
+      "search_spaces": {
+        "core": 361,
+        "inherited": 370,
+        "new": 387
+      },
+      "specificity_metadata": {
+        "confidence_probability": null,
+        "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
+        "live_deployment_approved": false,
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
+        "schema_version": 1
+      },
+      "start": 1130854,
+      "strand": "-",
       "subtype": null,
       "type": null
     },
@@ -5627,9 +5600,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1135095,
@@ -5790,9 +5763,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1173896,
@@ -5916,9 +5889,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1205808,
@@ -6042,9 +6015,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1223006,
@@ -6168,9 +6141,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1230418,
@@ -6294,9 +6267,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1245228,
@@ -6420,9 +6393,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1270192,
@@ -6556,9 +6529,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1338328,
@@ -6692,9 +6665,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1350674,
@@ -6855,9 +6828,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1378388,
@@ -6981,9 +6954,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1428261,
@@ -7107,9 +7080,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1448100,
@@ -7243,9 +7216,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1476754,
@@ -7369,9 +7342,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1549097,
@@ -7520,9 +7493,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1556119,
@@ -7646,9 +7619,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1607343,
@@ -7772,9 +7745,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1610257,
@@ -7898,9 +7871,9 @@
         "confidence_probability": null,
         "core_original_model_id": "casandra-kira-2026-09-15-full-v1-protein",
         "live_deployment_approved": false,
-        "manifest_sha256": "c2f5a60f4390c15965f4eae5864f12865fadef886503fb60a9a8f0db4e702c5c",
-        "mode": "v3",
-        "overlay_id": "casandra-full361-v3-cap15-2026-09-20-v1-specificity",
+        "manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+        "mode": "v3_trusted_competition",
+        "overlay_id": "casandra-cap15-residual-2026-11-20-v1-specificity",
         "schema_version": 1
       },
       "start": 1618188,

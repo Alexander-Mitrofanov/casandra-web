@@ -1,13 +1,13 @@
 {
-  "bundle_manifest_sha256": "966c4522d38585db6c3dbca14566aa25d520b7c165f487abe5f35845441eb1b3",
+  "bundle_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
   "files": {
     "protein_predictions.jsonl": {
-      "sha256": "add59ff75acbd4125c80a44d36f8108c6d3622bed76ae613b55b81704bdbc9ae",
-      "size": 24060
+      "sha256": "9e79eef4ce28b277e33008231cff166574721382e0f90b2e962f5b669499515b",
+      "size": 24130
     },
     "run.json": {
-      "sha256": "1b44616860869aca4687906a3a4b4be628a83b05ed909ef2179ec301a1257116",
-      "size": 891
+      "sha256": "2ced9322e205f004f01f31012c28462153b4b2de57495cc254dc49ae4fe0750c",
+      "size": 886
     }
   },
   "schema_version": 1

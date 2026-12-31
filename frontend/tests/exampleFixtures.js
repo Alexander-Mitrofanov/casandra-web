@@ -34,6 +34,7 @@ export function exampleFetch() {
     return {
       ok: true,
       status: 200,
+      arrayBuffer: async () => content.buffer.slice(content.byteOffset, content.byteOffset + content.byteLength),
       text: async () => content.toString("utf-8"),
       json: async () => JSON.parse(content.toString("utf-8")),
       blob: async () => new Blob([content]),

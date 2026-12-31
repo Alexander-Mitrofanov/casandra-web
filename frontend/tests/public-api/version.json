@@ -1,0 +1,20 @@
+{
+  "service": "CasAndra Web",
+  "version": "0.2.0.dev3",
+  "api_version": "1.2.0",
+  "web_release_id": "7a5ff90d11b8efb5ec4aa19aa359447432987b0ce22b476db559d9f6632c4f03",
+  "casandra_role": "authoritative_cas_caller",
+  "crispridentify_role": "independent_array_overlay",
+  "casandra_bundle_id": "casandra-cap15-residual-2026-11-20-v1",
+  "casandra_bundle_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
+  "casandra_program_version": "0.3.0.dev5",
+  "casandra_schema_version": 5,
+  "casandra_bundle_role": "local_successor_candidate",
+  "casandra_model": {
+    "bundle_id": "casandra-cap15-residual-2026-11-20-v1",
+    "bundle_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
+    "program_version": "0.3.0.dev5",
+    "schema_version": 5,
+    "bundle_role": "local_successor_candidate"
+  }
+}

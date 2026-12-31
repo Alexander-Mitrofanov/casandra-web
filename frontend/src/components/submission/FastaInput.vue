@@ -7,12 +7,19 @@ const props = defineProps({
   sequence: { type: String, required: true },
   filename: { type: String, required: true },
   inspection: { type: Object, required: true },
-  maxRequestBytes: { type: Number, default: 0 },
+  issue: { type: String, default: "" },
+  pending: { type: String, default: "" },
+  fileSelected: Boolean,
+  locked: Boolean,
   sequenceType: { type: String, default: "nucleotide" },
 });
-const emit = defineEmits(["update:sequence", "update:filename"]);
-const fileError = ref("");
+const emit = defineEmits(["edit", "files", "restore"]);
 const dragging = ref(false);
+const preview = computed(() => props.fileSelected && props.sequence.length > 2_000_000);
+const describedBy = computed(() => [
+  props.sequence && props.inspection.errors.length ? "sequence-validation-errors" : "",
+  preview.value ? "sequence-preview" : "",
+].filter(Boolean).join(" ") || undefined);
 const protein = computed(() => props.sequenceType === "protein");
 const inputName = computed(() => protein.value ? "Protein FASTA" : "Nucleotide FASTA");
 const placeholder = computed(() => protein.value
@@ -22,31 +29,15 @@ const acceptedFiles = computed(() => protein.value
   ? ".faa,.fa,.fasta,.fas,text/plain"
   : ".fna,.fa,.fasta,.fas,text/plain");
 
-async function loadFile(file) {
-  if (!file) return;
-  if (props.maxRequestBytes && file.size > props.maxRequestBytes) {
-    fileError.value = `The selected file exceeds the ${Math.round(props.maxRequestBytes / 1_000_000)} MB request limit.`;
-    return;
-  }
-  try {
-    const text = await file.text();
-    emit("update:sequence", text);
-    emit("update:filename", file.name || "input.fna");
-    fileError.value = "";
-  } catch {
-    fileError.value = "The FASTA file could not be read in this browser.";
-  }
-}
-
 function choose(event) {
-  const [file] = event.target.files || [];
+  const files = Array.from(event.target.files || []);
   event.target.value = "";
-  void loadFile(file);
+  if (!props.locked) emit("files", files);
 }
 
 function drop(event) {
   dragging.value = false;
-  void loadFile(event.dataTransfer?.files?.[0]);
+  if (!props.locked) emit("files", Array.from(event.dataTransfer?.files || []));
 }
 </script>
 
@@ -54,12 +45,24 @@ function drop(event) {
   <div class="fasta-input">
     <div class="fasta-field-heading">
       <label class="sequence-label" for="sequence-input">{{ inputName }}</label>
-      <label class="file-button"><AppIcon name="upload" :size="17"/>Choose FASTA<input type="file" :accept="acceptedFiles" @change="choose"/></label>
+      <label class="file-button"><AppIcon name="upload" :size="17"/>Choose FASTA<input type="file" :disabled="locked" :accept="acceptedFiles" @change="choose"/></label>
     </div>
     <div :class="['sequence-editor', { dragging }]" @dragenter.prevent="dragging = true" @dragover.prevent @dragleave.prevent="dragging = false" @drop.prevent="drop">
-      <textarea id="sequence-input" :value="sequence" spellcheck="false" rows="10" :aria-invalid="Boolean(sequence && inspection.errors.length)" :aria-describedby="sequence && inspection.errors.length ? 'sequence-validation-errors' : undefined" :placeholder="placeholder" @input="$emit('update:sequence', $event.target.value)"/>
+      <textarea id="sequence-input" :value="preview ? sequence.slice(0, 4000) : sequence"
+        :readonly="preview" :disabled="locked" spellcheck="false" rows="10"
+        :aria-invalid="Boolean(sequence && inspection.errors.length)" :aria-describedby="describedBy"
+        :placeholder="placeholder" @input="!locked && !preview && $emit('edit', $event.target.value)"/>
     </div>
-    <p v-if="fileError" class="field-error" role="alert">{{ fileError }}</p>
+    <div v-if="preview" id="sequence-preview" class="input-origin">
+      Read-only preview of the first 4,000 characters. Input checks and submission use the full file.
+      <button type="button" :disabled="locked" class="restore-draft" @click="$emit('edit', '')">Clear file</button>
+    </div>
+    <p v-if="pending" class="input-origin" role="status">{{ pending === 'file' ? 'Reading selected file…' : 'Loading example…' }}</p>
+    <div v-else-if="issue" class="field-error" role="alert">
+      {{ issue }} {{ sequence ? 'The previous input is still shown.' : 'Choose a new file or paste text.' }}
+      <button v-if="sequence" type="button" class="restore-draft" @click="$emit('restore')">Use previous input</button>
+    </div>
+    <p v-else-if="fileSelected" class="input-origin" role="status">Selected file <strong>{{ filename }}</strong></p>
     <ul v-if="sequence && inspection.errors.length" id="sequence-validation-errors" class="validation-errors" aria-label="FASTA validation errors"><li v-for="error in inspection.errors.slice(0, 5)" :key="error">{{ error }}</li></ul>
   </div>
 </template>

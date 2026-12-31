@@ -1,0 +1,65 @@
+{
+  "service": "CasAndra Web",
+  "api_version": "1.2.0",
+  "analysis_modes": [
+    "complete_genome",
+    "annotate_cas_genes",
+    "classify_cassette",
+    "metagenomic"
+  ],
+  "gene_modes": [
+    "auto",
+    "single",
+    "meta"
+  ],
+  "translation_table": 11,
+  "translation_table_scope": "single_mode_training_request",
+  "max_request_bytes": 110000000,
+  "max_total_bases": 100000000,
+  "max_record_bases": 100000000,
+  "max_cas_only_request_bytes": 110000000,
+  "max_cas_only_total_bases": 100000000,
+  "max_cas_only_record_bases": 100000000,
+  "max_cas_only_records": 10000,
+  "max_array_request_bytes": 4500000,
+  "max_array_total_bases": 2000000,
+  "max_array_record_bases": 2000000,
+  "max_array_records": 20,
+  "input_policies": {
+    "cas_only": {
+      "when": {
+        "include_crispr_arrays": false
+      },
+      "max_request_bytes": 110000000,
+      "max_total_bases": 100000000,
+      "max_record_bases": 100000000,
+      "max_records": 10000
+    },
+    "with_crispr_arrays": {
+      "when": {
+        "include_crispr_arrays": true
+      },
+      "max_request_bytes": 4500000,
+      "max_total_bases": 2000000,
+      "max_record_bases": 2000000,
+      "max_records": 20
+    }
+  },
+  "max_protein_request_bytes": 4500000,
+  "max_total_residues": 2000000,
+  "max_record_residues": 100000,
+  "max_protein_residues": 100000,
+  "max_protein_records": 10000,
+  "max_records": 10000,
+  "max_header_characters": 200,
+  "max_queued_jobs": 1,
+  "max_active_jobs": 2,
+  "max_active_jobs_per_client": 1,
+  "retention_seconds": 86400,
+  "max_retained_jobs": 20,
+  "submission_window_seconds": 3600,
+  "max_submissions_per_window": 30,
+  "max_job_lifetime_seconds": 28800,
+  "casandra_is_authoritative": true,
+  "array_overlay_changes_cas_calls": false
+}

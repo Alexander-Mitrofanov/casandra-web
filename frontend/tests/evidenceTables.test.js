@@ -5,7 +5,7 @@ import { api } from "../src/api.js";
 import ExactTables from "../src/components/results/ExactTables.vue";
 import ResultsView from "../src/components/results/ResultsView.vue";
 import { cassetteMembers, featureLabel } from "../src/utils/resultTables.js";
-import { exampleJob } from "./exampleFixtures.js";
+import { exampleJob, exampleBytes } from "./exampleFixtures.js";
 
 const genome = exampleJob("complete_genome").summary;
 const cassetteTable = () => screen.getByRole("table", { name: /Exact Cas cassette coordinates/i });
@@ -32,7 +32,7 @@ describe("Scientific evidence tables", () => {
     const view = render(ResultsView, { props: { job: { job_id: serverJob.job_id, status: "queued" }, credential } });
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
     await view.rerender({ job: serverJob, credential });
-    await waitFor(() => expect(download).toHaveBeenCalledWith(serverJob.job_id, artifact.artifact_id, credential.accessToken));
+    await waitFor(() => expect(download).toHaveBeenCalledWith(serverJob.job_id, artifact.artifact_id, credential.accessToken, expect.objectContaining({ signal: expect.any(AbortSignal) })));
     // Summary tables are usable immediately, while the complete sequence artifact loads.
     expect(describeTables()).toEqual(expected);
     const tables = screen.getByRole("region", { name: /^(Features and evidence|Protein families and evidence|Cassette evidence)$/ });
@@ -42,7 +42,7 @@ describe("Scientific evidence tables", () => {
     expect(within(tables).getByRole("region", { name: /^Evidence for/ })).toBeVisible();
     await fireEvent.click(firstButton);
 
-    resolveDetails({ size: artifact.size_bytes, text: async () => JSON.stringify(details) });
+    resolveDetails(new Blob([exampleBytes(mode, "artifacts/casandra-results.json")]));
     const genomeMode = ["complete_genome", "metagenomic"].includes(mode);
     const sequenceName = genomeMode ? "Translated Cas protein sequence" : "Submitted protein sequence";
     await waitFor(() => expect(screen.getByLabelText(sequenceName)).toHaveTextContent(/^M/));
@@ -80,7 +80,12 @@ describe("Scientific evidence tables", () => {
   it("retains minus-strand coordinate order and keeps unassigned genes as Cas calls", async () => {
     render(ExactTables, { props: { summary: genome } });
     const cassette = genome.cassettes.find((row) => row.subtype === "I-C");
-    const row = within(cassetteTable()).getByRole("row", { name: /Cassette 12 I-C/ });
+    const expected = {
+      "0.3.0.dev2": { label: /Cassette 12 I-C/, unassigned: 13 },
+      "0.3.0.dev5": { label: /Cassette 10 I-C/, unassigned: 10 },
+    }[genome.provenance.casandra_program_version];
+    expect(expected).toBeDefined();
+    const row = within(cassetteTable()).getByRole("row", { name: expected.label });
     expect(row).toHaveTextContent("Cas2 · Cas1 · Cas4 · Cas7 · Cas8c · Cas5 · Cas3");
     expect(row).toHaveTextContent("1.000");
     expect(row).not.toHaveTextContent("100%");
@@ -91,7 +96,7 @@ describe("Scientific evidence tables", () => {
     const cas2 = within(geneTable()).getByRole("row", { name: /Cas2/ });
     expect(cas2).toHaveTextContent("1,283,879–1,284,172");
     await fireEvent.update(filter, "unassigned");
-    expect(within(geneTable()).getAllByRole("row")).toHaveLength(14);
+    expect(within(geneTable()).getAllByRole("row")).toHaveLength(expected.unassigned + 1);
     expect(within(geneTable()).getByRole("row", { name: /CDS 132 Cas12c/ })).toHaveTextContent("Not assigned");
     expect(within(geneTable()).queryByText("no cas")).not.toBeInTheDocument();
   });

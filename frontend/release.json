@@ -1,0 +1,50 @@
+{
+  "site_version": "1.1.0-rc.1",
+  "base_path": "/casandra-web/",
+  "public_origin": "https://alexander-mitrofanov.github.io",
+  "api_origin": "https://casandra-web-server-1.tail58d78e.ts.net",
+  "engine_commit": "5bfaaf982fc63373818e238c4c51a5bcf1a5b7dc",
+  "backend_commit": "db30972b4d65a1f76c14bffc6849ed3dc6c3c24d",
+  "backend_version": "0.2.0.dev3",
+  "api_version": "1.2.0",
+  "interactive_schema_version": "1.1.0",
+  "protein_schema_version": 1,
+  "engine_files_sha256": "30e96f879a2c2fc8fd97faae4e36b73d0e51619b3b0475bf56a54606dbe643e3",
+  "backend_files_sha256": "2a433603e5d61b917df5af6f1403df9f5542226665218f3e7dfff7009df4a1d1",
+  "production_release_id": "7a5ff90d11b8efb5ec4aa19aa359447432987b0ce22b476db559d9f6632c4f03",
+  "model": {
+    "bundle_id": "casandra-cap15-residual-2026-11-20-v1",
+    "bundle_manifest_sha256": "dac43623426fc88016835bf5aa261f033ec6cf2a5da3a606bdcad293e3270d3d",
+    "program_version": "0.3.0.dev5",
+    "schema_version": 5,
+    "bundle_role": "local_successor_candidate"
+  },
+  "specificity_manifest_sha256": "bfd7aac2839f310265b961d99af59a29695e02fc4f20d1c62b24ddd5e87e81e7",
+  "capture": {
+    "web_release_id": "8c5ac0696cb621e09549d36c4ab291547e686f3b6ef5b0efb8816af109607ec6",
+    "manifest_sha256": "c3ebb39d8b555cd750ca79bb99c799f8775c84353caa17d492403a33cca20e8a",
+    "source_manifest_sha256": "1e59176085eebeba20a0a8568e51585ba8f280f15c479d905db0aedb205041b5",
+    "modes": {
+      "complete_genome": {
+        "input_sha256": "360ad698d4de68138c456e5ada824f70c22edfdbff00b8cecf96d8533e53603c",
+        "job_sha256": "9b70c776fb5eadfc9f382e0faf3c4d9834973c4f069a9484ff393d588887c450",
+        "artifact_count": 22
+      },
+      "annotate_cas_genes": {
+        "input_sha256": "a4b5a800b794aeae68bccbf88bf9cd4a708d6c682c40fb2683beadc7c058e1f4",
+        "job_sha256": "ea3587692af1a7be6a28ac2de798e81b37c575b42c9dfd0d90678a8e92a78da8",
+        "artifact_count": 9
+      },
+      "classify_cassette": {
+        "input_sha256": "eec1a4201476d6e9f092fb7b6d55389bdeec03e1ae0cd984768d76cc0da31fbd",
+        "job_sha256": "161a87b2a341dd5622d13b23d939867fa0acc70251e8688a83ff9cf09eb2d419",
+        "artifact_count": 10
+      },
+      "metagenomic": {
+        "input_sha256": "28793caa3fe1b977037f588f5407c888073ea4ce3c5fad3a6cb89ef7d25aaaed",
+        "job_sha256": "ec02ec3892d03da872ff46c2a05205b0eeb6dc44afa5429e678bfb620ba81119",
+        "artifact_count": 22
+      }
+    }
+  }
+}

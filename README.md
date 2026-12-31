@@ -19,6 +19,16 @@ deployment does not modify or route through the Workbench services.
 Optional trained bundles can be kept alongside the packaged default using the
 [named model registry and switch/rollback procedure](docs/model-variants.md).
 
+## Website release
+
+The [browser interface](frontend/README.md) is version 1.1.0-rc.1. Its
+[release record](frontend/release.json) pairs CasAndra 0.3.0.dev5 with
+backend 0.2.0.dev3 and API 1.2.0. The browser checks the service before
+uploading. The [saved examples](https://alexander-mitrofanov.github.io/casandra-web/?guide=1#examples)
+remain usable when the API is unavailable. Their local capture ID is
+separate from the public deployment ID. The four modes share a public
+reference and cannot establish accuracy on unseen data.
+
 ## Four-mode analysis contract
 
 `POST /casandra/api/v1/jobs` accepts one `analysis_mode` and a plain FASTA in
@@ -27,7 +37,7 @@ Optional trained bundles can be kept alongside the packaged default using the
 | `analysis_mode` | Input and fixed behavior | Primary result |
 | --- | --- | --- |
 | `complete_genome` | One or more nucleotide FASTA records; deterministic `single` gene calling | Detect, annotate, and classify Cas genes and genomic cassettes |
-| `annotate_cas_genes` | A potentially large amino-acid FASTA batch; every record is evaluated independently | Exactly one outcome per input record: its Cas family/profile identity (for example `Cas3` or `Cas9`) or the exact label `no cas`; system type/subtype is supplementary |
+| `annotate_cas_genes` | A potentially large amino-acid FASTA batch; every record is evaluated independently | One accepted family, withheld call or original-core negative per input. The raw label `no cas` alone cannot distinguish the last two outcomes. Inspect the decision status. |
 | `classify_cassette` | One ordered amino-acid FASTA representing one putative cassette | One coordinate-free CRISPR–Cas cassette classification; record order supplies architecture evidence for Type II and Type III systems |
 | `metagenomic` | One or more nucleotide FASTA records; each record is processed independently with `meta` gene calling | Per-record Cas gene detection and classification |
 
@@ -84,9 +94,11 @@ for the selected input kind rather than assuming nucleotide base limits apply
 to amino-acid batches.
 
 The bundled complete-genome showcase uses the full 1,852,433-base
-`NC_002737.2` RefSeq record with array detection off. Its captured result and
-downloads come from the same worker path as a live run and include an accepted
-Type II-A Cas9–Cas1–Cas2 cassette at bases 854,751–860,064.
+`NC_002737.2` RefSeq record with array detection off. The evaluated local
+queue produced 20 accepted, 35 withheld and 1,721 original-core negative
+outcomes across 1,776 translations. Two cassettes were reported. The
+complete prediction file is `protein-predictions.jsonl` or
+`casandra/protein_predictions.jsonl` inside the ZIP.
 
 Type II and Type III cassette subtypes use the packaged ordered-profile
 architecture ExtraTrees model. The direct profile result remains in the
@@ -132,9 +144,10 @@ Only Tailscale Funnel can reach Nginx's loopback listener. The API also binds
 only to loopback, the worker accepts no network requests, and submitted data is
 stored on the dedicated 200-GB volume.
 
-See [Architecture](docs/architecture.md) for trust and scientific boundaries
-and [Standalone deployment](docs/standalone-deployment.md) for the exact Ubuntu
-24.04 procedure.
+Deployment templates and [earlier installation notes](docs/standalone-deployment.md)
+describe their respective releases. Check the [live version](https://casandra-web-server-1.tail58d78e.ts.net/casandra/api/v1/version)
+and [current limits](https://casandra-web-server-1.tail58d78e.ts.net/casandra/api/v1/config)
+for the active service. Updating the static site does not require restarting the worker.
 
 ## Layout
 
@@ -164,8 +177,8 @@ python3.12 -m venv .venv
 
 cd ../frontend
 npm ci --ignore-scripts
-npm test -- --run
-npm run build
+npm test
+npm run build:publication
 
 cd ..
 bash -n deploy/docker/*.sh deploy/caddy/*.sh
@@ -187,11 +200,11 @@ client per hour, enforces an 8-hour absolute queue/runtime deadline and 24-hour
 terminal retention, and admits work only with 20 GB and 100,000 inodes free.
 Each job is capped at 2 GB.
 
-The active API and worker hard limits are 1.5 GiB and 5 GiB. A literal
+The configured API and worker hard limits are 1.5 GiB and 5 GiB. On an earlier installation, a
 100-million-base, 1,000-record request completed through the deployed Nginx
 web edge in 72.07 seconds with API/worker cgroup peaks of 773,603,328 and
 3,371,184,128 bytes, zero memory-pressure events, and zero service restarts.
-This is a capacity measurement, not scientific benchmark evidence.
+This historical capacity check does not measure dev5 throughput.
 See [Capacity validation](docs/capacity-validation.md) for the deterministic
 fixture, exact commands, and measurement boundary.
 

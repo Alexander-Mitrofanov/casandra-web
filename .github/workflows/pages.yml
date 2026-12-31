@@ -38,7 +38,7 @@ jobs:
       - name: Test frontend
         working-directory: frontend
         run: npm test
-      - name: Build static site
+      - name: Check publication sources, target, saved results and static build
         working-directory: frontend
         env:
           CASANDRA_API_ORIGIN: ${{ vars.CASANDRA_API_ORIGIN }}
@@ -53,7 +53,7 @@ jobs:
           if [[ -z "${base_path}" ]]; then
             base_path="/${GITHUB_REPOSITORY#*/}/"
           fi
-          VITE_API_BASE_URL="${CASANDRA_API_ORIGIN}" VITE_BASE_PATH="${base_path}" npm run build
+          VITE_API_BASE_URL="${CASANDRA_API_ORIGIN}" VITE_BASE_PATH="${base_path}" npm run build:publication
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

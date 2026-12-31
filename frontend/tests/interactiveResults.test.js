@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/vue";
 import { describe, expect, it, vi } from "vitest";
 
+import { createHash } from "node:crypto";
 import { api } from "../src/api.js";
 import DownloadsPanel from "../src/components/results/DownloadsPanel.vue";
 import FeatureInspector from "../src/components/results/FeatureInspector.vue";
@@ -41,6 +42,56 @@ function fastaRecords(value) {
 }
 
 describe("interactive scientific results", () => {
+  it.each(["complete_genome", "metagenomic", "annotate_cas_genes", "classify_cassette"])(
+    "names interactive result regions and labels strand symbols on %s",
+    (mode) => {
+      const { container } = render(ResultsView, { props: { job: exampleJob(mode) } });
+      for (const element of container.querySelectorAll(".map-canvas, .sequence-viewer")) {
+        expect(element).toHaveAttribute("role", "region");
+        expect(element.getAttribute("aria-label")).toBeTruthy();
+      }
+      for (const label of container.querySelectorAll(".map-legend, .result-pagination")) {
+        expect(label).toHaveAttribute("role", "group");
+      }
+      if (mode === "complete_genome" || mode === "metagenomic") {
+        expect(container.querySelector(".map-canvas")).toHaveAttribute("role", "region");
+        const symbols = [...container.querySelectorAll(".strand")];
+        expect(symbols.length).toBeGreaterThan(0);
+        for (const symbol of symbols) {
+          expect(symbol).toHaveAttribute("role", "img");
+          expect(symbol.getAttribute("aria-label")).toMatch(/strand/i);
+        }
+      } else {
+        expect(container.querySelector(".sequence-viewer")).toHaveAttribute("role", "region");
+      }
+    },
+  );
+
+  it.each(["complete_genome", "metagenomic", "annotate_cas_genes", "classify_cassette"])(
+    "keeps labels, values and download names accessible on %s",
+    (mode) => {
+      const { container } = render(ResultsView, { props: { job: exampleJob(mode) } });
+      const cards = container.querySelectorAll("dl#result-overview > div");
+      expect(cards.length).toBeGreaterThanOrEqual(5);
+      for (const card of cards) {
+        expect([...card.children].map(element => element.tagName)).toEqual(["DT", "DD", "DD"]);
+        expect(card.lastElementChild).toHaveClass("overview-note");
+      }
+      const buttons = [...container.querySelectorAll(".cassette-protein-block, .feature-quick-select-buttons button")];
+      if (mode !== "annotate_cas_genes") expect(buttons.length).toBeGreaterThan(0);
+      for (const item of buttons) {
+        const words = [...item.children].map(node => node.textContent.trim()).join(" ");
+        expect(item.getAttribute("aria-label")).toContain(words);
+      }
+      const preferred = [...container.querySelectorAll(".preferred-artifact-list button")];
+      expect(preferred.length).toBeGreaterThan(0);
+      for (const file of preferred) {
+        expect(file).toHaveAccessibleName(/^(JSON|CSV|FASTA) .+ Download$/);
+        expect(file).not.toHaveAttribute("aria-label");
+      }
+    },
+  );
+
   it("keeps backend model identity out of visible feature details", () => {
     const modelId = "casandra-kira-2026-09-15-full-v1-protein";
     render(FeatureInspector, { props: { feature: {
@@ -57,7 +108,7 @@ describe("interactive scientific results", () => {
   it("focuses the captured Type II-A cassette and exposes button-based zoom", async () => {
     const completed = exampleJob("complete_genome");
     render(GenomeMap, { props: { summary: completed.summary, details: completed.interactive_results, showCrisprArrays: false } });
-    await fireEvent.click(screen.getByRole("button", { name: "Select cassette II-A, bases 854,751–860,064" }));
+    await fireEvent.click(screen.getByRole("button", { name: "Select cassette II-A 854,751–860,064 bases" }));
     await fireEvent.click(screen.getByRole("button", { name: "Focus selection" }));
     const canvas = screen.getByLabelText("Genomic feature plot; hold Shift and scroll to zoom");
     expect(Number(canvas.dataset.viewStart)).toBeLessThanOrEqual(854_751);
@@ -89,7 +140,7 @@ describe("interactive scientific results", () => {
     });
     const reset = screen.getByRole("button", { name: "Back to full view" });
     const status = screen.getByLabelText("Map zoom status");
-    const selectedGene = screen.getByRole("button", { pressed: true, name: /Select Cas12c, bases 144,524–145,402/i });
+    const selectedGene = screen.getByRole("button", { pressed: true, name: /Select Cas12c 144,524–145,402 bases/i });
     const allGeneSelectors = document.querySelectorAll("[data-quick-feature-id]").length;
 
     expect(reset).toBeDisabled();
@@ -147,7 +198,7 @@ describe("interactive scientific results", () => {
   it("opens an arrays-off captured genomic feature with its exact sequence contents by keyboard", async () => {
     const completed = exampleJob("complete_genome");
     render(ResultsView, { props: { job: completed } });
-    expect(screen.getByText("Completed analysis")).toBeInTheDocument();
+    expect(screen.getByText("Saved example")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/precomput|illustrative|fabricat|not computed/i);
     const resultNav = screen.getByRole("navigation", { name: "Result sections" });
     for (const [name, target] of [[/Overview/i, "result-overview"], [/Explore results/i, "result-explorer"], [/Download files/i, "result-downloads"], [/Exact data/i, "result-tables"]]) {
@@ -238,9 +289,9 @@ describe("interactive scientific results", () => {
     const downloads = within(document.getElementById("result-downloads"));
     expect(document.getElementById("result-explorer").nextElementSibling).toHaveClass("specificity-evidence");
     expect(document.querySelector(".specificity-evidence").nextElementSibling).toBe(document.getElementById("result-downloads"));
-    expect(downloads.getAllByRole("button", { name: /as JSON$/i }).length).toBeGreaterThan(0);
-    expect(downloads.getAllByRole("button", { name: /as CSV$/i }).length).toBeGreaterThan(0);
-    expect(downloads.getAllByRole("button", { name: /as FASTA$/i }).length).toBeGreaterThan(0);
+    expect(downloads.getAllByRole("button", { name: /^JSON .* Download$/i }).length).toBeGreaterThan(0);
+    expect(downloads.getAllByRole("button", { name: /^CSV .* Download$/i }).length).toBeGreaterThan(0);
+    expect(downloads.getAllByRole("button", { name: /^FASTA .* Download$/i }).length).toBeGreaterThan(0);
     expect(screen.queryByText(/Technical artifacts and complete bundle/i)).not.toBeInTheDocument();
     expect(screen.queryByText("Review flags")).not.toBeInTheDocument();
     expect(screen.queryByText("Reproducibility")).not.toBeInTheDocument();
@@ -334,10 +385,9 @@ describe("interactive scientific results", () => {
       sources: [{ id: "protein_a", length: 9, molecule: "protein" }],
       features: [{ kind: "protein", feature_id: "protein_a", protein_id: "protein_a", input_index: 0, is_cas: true, result: "Cas3", score_margin: 3.1, sequences: [sequence("protein")] }],
     };
-    vi.spyOn(api, "downloadArtifact").mockResolvedValue({
-      size: 1_000,
-      text: async () => JSON.stringify(details),
-    });
+    const bytes = JSON.stringify(details);
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    vi.spyOn(api, "downloadArtifact").mockResolvedValue(new Blob([bytes]));
     const job = {
       job_id: credential.jobId,
       status: "completed",
@@ -349,7 +399,7 @@ describe("interactive scientific results", () => {
         protein_predictions: [{ protein_id: "protein_a", input_index: 0, is_cas: true, result: "Cas3", score_margin: 3.1 }],
         provenance: {},
       },
-      artifacts: [{ artifact_id: "detail-artifact", name: "casandra-results.json", role: "results", format: "json", scope: "all_features", size_bytes: 1_000 }],
+      artifacts: [{ artifact_id: "detail-artifact", name: "casandra-results.json", role: "results", format: "json", scope: "all_features", size_bytes: bytes.length, sha256 }],
     };
 
     render(ResultsView, { props: { job, credential, maxArtifactBytes: 10_000 } });
@@ -357,33 +407,38 @@ describe("interactive scientific results", () => {
       credential.jobId,
       "detail-artifact",
       credential.accessToken,
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
     ));
     await waitFor(() => expect(screen.getByRole("button", { name: /protein_a: Cas3/i })).toBeInTheDocument());
     await fireEvent.click(screen.getByRole("button", { name: /protein_a: Cas3/i }));
-    expect(screen.getByLabelText("Submitted protein sequence")).toHaveTextContent("MSTNPKPQR");
+    expect(await screen.findByLabelText("Submitted protein sequence")).toHaveTextContent("MSTNPKPQR");
   });
 
   it("lets the user choose FASTA, CSV, or JSON without exposing the access key", async () => {
     const artifacts = [
       { artifact_id: "json", name: "casandra-results.json", role: "results", format: "json", scope: "all_features", size_bytes: 120, sha256: "1".repeat(64) },
       { artifact_id: "csv", name: "casandra-results.csv", role: "results", format: "csv", scope: "all_features", size_bytes: 90, sha256: "2".repeat(64) },
-      { artifact_id: "fasta", name: "cas-proteins.faa", role: "sequences", format: "fasta", scope: "cas_proteins", molecule: "protein", size_bytes: 75, sha256: "3".repeat(64) },
+      { artifact_id: "fasta", name: "cas-proteins.faa", role: "sequences", format: "fasta", scope: "cas_proteins", molecule: "protein", size_bytes: 11, sha256: createHash("sha256").update(">cas3\nMSTN\n").digest("hex") },
       { artifact_id: "zip", name: "casandra-results.zip", role: "bundle", format: "zip", scope: "all_artifacts", size_bytes: 400, sha256: "4".repeat(64) },
     ];
     vi.spyOn(api, "downloadArtifact").mockResolvedValue(new Blob([">cas3\nMSTN\n"], { type: "text/x-fasta" }));
+    const save = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     render(DownloadsPanel, { props: { job: { artifacts }, credential } });
 
-    expect(screen.getByRole("button", { name: "Download Complete results as JSON" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Download Complete results as CSV" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^JSON All reported features .* Download$/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^CSV All reported features .* Download$/ })).toBeInTheDocument();
     await fireEvent.click(screen.getByRole("button", { name: /Detected Cas proteins/i }));
     await waitFor(() => expect(api.downloadArtifact).toHaveBeenCalledWith(
       credential.jobId,
       "fasta",
       credential.accessToken,
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
     ));
     expect(document.body.textContent).not.toContain(credential.accessToken);
-    await fireEvent.click(screen.getByText(/Raw evidence and complete bundle/i));
-    expect(screen.getByRole("button", { name: "Download casandra-results.zip as ZIP" })).toBeInTheDocument();
+    await waitFor(() => expect(save).toHaveBeenCalledOnce());
+    expect(screen.queryByText(/Raw evidence files/i)).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByRole("button", { name: /^casandra-results\.zip ZIP .* Download$/ })).toBeInTheDocument();
     expect(document.body.textContent).not.toContain(credential.accessToken);
   });
 
@@ -391,13 +446,15 @@ describe("interactive scientific results", () => {
     render(DownloadsPanel, { props: { job: { artifacts: [
       { artifact_id: "csv", name: "casandra-results.csv", role: "results", format: "csv", scope: "all_features", size_bytes: 90 },
     ] }, credential } });
-    const note = screen.getByText(/Complete, untruncated results/i).closest(".download-format-note");
+    const note = screen.getByText(/Feature and sequence files/i).closest(".download-format-note");
     expect(within(note).getByText("CSV")).toBeInTheDocument();
     expect(within(note).queryByText("JSON")).not.toBeInTheDocument();
     expect(within(note).queryByText("FASTA")).not.toBeInTheDocument();
   });
 
   it("downloads the same FASTA, CSV, and JSON controls for a completed built-in run", async () => {
+    const fetch = vi.fn(exampleFetch());
+    vi.stubGlobal("fetch", fetch);
     const downloads = [];
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function click() {
       downloads.push({ href: this.href, filename: this.download, connected: this.isConnected });
@@ -405,13 +462,15 @@ describe("interactive scientific results", () => {
     const completed = exampleJob("annotate_cas_genes");
     render(DownloadsPanel, { props: { job: completed } });
 
-    await fireEvent.click(screen.getByRole("button", { name: "Download Complete results as JSON" }));
-    await fireEvent.click(screen.getByRole("button", { name: "Download Complete results as CSV" }));
-    await fireEvent.click(screen.getByRole("button", { name: "Download All submitted proteins as FASTA" }));
-    expect(downloads).toEqual([
-      { href: expect.stringMatching(/examples\/annotate_cas_genes\/artifacts\/casandra-results\.json$/), filename: "casandra-results.json", connected: true },
-      { href: expect.stringMatching(/examples\/annotate_cas_genes\/artifacts\/casandra-results\.csv$/), filename: "casandra-results.csv", connected: true },
-      { href: expect.stringMatching(/examples\/annotate_cas_genes\/artifacts\/all-proteins\.faa$/), filename: "all-proteins.faa", connected: true },
-    ]);
+    const names = ["casandra-results.json", "casandra-results.csv", "all-proteins.faa"];
+    const actions = [/^JSON All reported features .* Download$/, /^CSV All reported features .* Download$/, /^FASTA All submitted proteins .* Download$/];
+    for (const [i, name] of actions.entries()) {
+      await fireEvent.click(screen.getByRole("button", { name }));
+      await waitFor(() => expect(downloads).toHaveLength(i + 1));
+      const artifact = completed.artifacts.find(a => a.name === names[i]);
+      expect(fetch.mock.calls[i][0]).toContain(artifact.bundled_path + "?v=" + artifact.sha256);
+      expect(downloads[i]).toEqual({ href: expect.stringMatching(/^blob:/), filename: names[i], connected: true });
+    }
+    vi.unstubAllGlobals();
   });
 });

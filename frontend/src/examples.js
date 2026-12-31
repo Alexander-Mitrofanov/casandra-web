@@ -1,3 +1,7 @@
+import { matchesFeatureRelease, matchesSummaryRelease, release } from "./release.js";
+import { withDeadline } from "./utils/deadline.js";
+import { verifyBytes } from "./utils/integrity.js";
+
 const MODES = Object.freeze({
   complete_genome: { filename: "input.fna", sourceName: "input.fna", includeCrisprArrays: false },
   annotate_cas_genes: { filename: "input.faa", sourceName: "input.faa", includeCrisprArrays: false },
@@ -69,20 +73,27 @@ function jobMatchesArrayOption(job, includeCrisprArrays, analysisMode) {
   );
 }
 
-function assetPath(path) {
+function assetPath(path, digest) {
+  if (!/^[a-f0-9]{64}$/.test(digest)) throw new Error("No saved file checksum is available.");
   const base = String(import.meta.env.BASE_URL || "/").replace(/\/?$/, "/");
-  return `${base}${String(path).replace(/^\/+/, "")}`;
+  return base + path + "?v=" + digest;
 }
 
-async function fetchAsset(path, responseType) {
-  const response = await fetch(assetPath(path), { credentials: "same-origin" });
-  if (!response.ok) throw new Error(`The selected example could not be loaded (${response.status}).`);
-  return responseType === "json" ? response.json() : response.text();
+async function fetchAsset(url, digest, signal) {
+  return withDeadline(async request => {
+    const response = await fetch(url, {
+      signal: request, cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
+    });
+    if (!response.ok) throw new Error("The selected example could not be loaded (" + response.status + ").");
+    const bytes = await response.arrayBuffer();
+    await verifyBytes(bytes, digest, "The saved file checksum differs from this release. Reload the page before trying again.");
+    return bytes;
+  }, 60_000, "The saved file took too long to load. Try again.", signal);
 }
 
 export function exampleDefinition(analysisMode) {
   const definition = MODES[analysisMode];
-  if (!definition) throw new Error("The selected analysis mode has no example.");
+  if (!Object.hasOwn(MODES, analysisMode) || !definition) throw new Error("The selected analysis mode has no example.");
   return {
     ...definition,
     analysisMode,
@@ -91,14 +102,29 @@ export function exampleDefinition(analysisMode) {
   };
 }
 
-export async function loadExampleInput(analysisMode) {
-  const definition = exampleDefinition(analysisMode);
-  return { ...definition, sequence: await fetchAsset(definition.inputPath, "text") };
+export function inputAsset(mode) {
+  return assetPath(exampleDefinition(mode).inputPath, release.capture.modes[mode].input_sha256);
 }
 
-export async function loadExampleJob(analysisMode) {
+export async function loadExampleBytes(analysisMode, { signal } = {}) {
+  return fetchAsset(inputAsset(analysisMode), release.capture.modes[analysisMode].input_sha256, signal);
+}
+
+export async function loadExampleInput(analysisMode, { signal } = {}) {
   const definition = exampleDefinition(analysisMode);
-  const job = await fetchAsset(definition.jobPath, "json");
+  const bytes = await loadExampleBytes(analysisMode, { signal });
+  return { ...definition, sequence: new TextDecoder().decode(bytes) };
+}
+
+export async function loadExampleJob(analysisMode, { signal } = {}) {
+  const { jobPath } = exampleDefinition(analysisMode);
+  const digest = release.capture.modes[analysisMode].job_sha256;
+  const bytes = await fetchAsset(assetPath(jobPath, digest), digest, signal);
+  return validateExampleJob(analysisMode, JSON.parse(new TextDecoder().decode(bytes)));
+}
+
+export function validateExampleJob(analysisMode, job) {
+  const definition = exampleDefinition(analysisMode);
   if (
     job?.status !== "completed"
     || job?.options?.analysis_mode !== analysisMode
@@ -108,13 +134,27 @@ export async function loadExampleJob(analysisMode) {
   ) {
     throw new Error("The selected example result is inconsistent with its analysis mode.");
   }
+  if (!matchesSummaryRelease(job.summary) || !matchesFeatureRelease(job.interactive_results)) {
+    throw new Error("The saved result comes from a different release.");
+  }
+  if (job.artifacts.length !== release.capture.modes[analysisMode].artifact_count ||
+      job.artifacts.some(a => a.bundled_path !== "examples/" + analysisMode + "/artifacts/" + a.name)) {
+    throw new Error("The saved file list comes from a different release.");
+  }
   return job;
 }
 
-export function bundledArtifactPath(value) {
+export function bundledArtifactPath(value, digest) {
   const path = String(value || "");
   if (!/^examples\/(complete_genome|annotate_cas_genes|classify_cassette|metagenomic)\/artifacts\/[A-Za-z0-9._-]+$/.test(path)) {
     throw new Error("The bundled artifact path is invalid.");
   }
-  return assetPath(path);
+  if ([".", ".."].includes(path.split("/").pop())) throw new Error("The bundled artifact path is invalid.");
+  return assetPath(path, digest);
+}
+
+export async function loadSavedArtifact(artifact, signal) {
+  const url = bundledArtifactPath(artifact.bundled_path, artifact.sha256);
+  const bytes = await fetchAsset(url, artifact.sha256, signal);
+  return new Blob([bytes], { type: artifact.media_type || "application/octet-stream" });
 }

@@ -26,9 +26,10 @@ export function formatDate(value) {
 
 export function formatDuration(value) {
   const seconds = Number(value);
-  if (!Number.isFinite(seconds)) return "—";
-  if (seconds < 60) return `${seconds.toFixed(seconds < 10 ? 1 : 0)} s`;
-  return `${Math.floor(seconds / 60)} min ${Math.round(seconds % 60)} s`;
+  if (value == null || value === "" || !Number.isFinite(seconds) || seconds < 0) return "—";
+  const whole = Math.round(seconds);
+  if (whole < 60) return `${seconds.toFixed(seconds < 10 ? 1 : 0)} s`;
+  return `${Math.floor(whole / 60)} min ${whole % 60} s`;
 }
 
 export function classificationMethodLabel(value) {

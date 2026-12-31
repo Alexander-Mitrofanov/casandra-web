@@ -152,7 +152,7 @@ main { position: relative; z-index: 2; }
 .validation-errors { margin: 12px 0 0; padding: 13px 16px 13px 34px; border-radius: 12px; background: var(--danger-soft); color: #8b3037; font-size: .875rem; line-height: 1.55; }
 
 .input-summary { align-self: start; width: 100%; color: var(--ink); }
-.input-summary h3 { margin: 0 0 8px; color: var(--navy); font-size: .875rem; font-weight: 650; }
+.input-summary h2 { margin: 0 0 8px; color: var(--navy); font-size: .875rem; font-weight: 650; }
 .input-summary dl { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; }
 .input-summary dl > div { display: flex; gap: 8px; }
 .input-summary dt { color: #52666d; font-size: .875rem; }
@@ -232,6 +232,7 @@ main { position: relative; z-index: 2; }
 .overview-cards dt { color: var(--muted); font-size: .875rem; font-weight: 500; }
 .overview-cards dd { margin: 10px 0 5px; color: var(--navy); font-size: 2rem; font-weight: 650; line-height: 1.25; letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .overview-cards dd.result-value { font-size: 18px; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.overview-cards dd.overview-note { margin: 0; font: inherit; letter-spacing: normal; }
 .overview-cards small { color: #52666d; font-size: .875rem; }
 .result-section { min-width: 0; margin-top: 24px; padding: 28px; scroll-margin-top: 90px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
 .overview-cards { scroll-margin-top: 92px; }
@@ -292,6 +293,7 @@ main { position: relative; z-index: 2; }
 .cas-type-v { --feature-color: var(--cas-type-v); }
 .cas-type-vi { --feature-color: var(--cas-type-vi); }
 .cas-type-unknown { --feature-color: var(--teal); }
+.map-feature-gene.cas-type-unknown { --feature-color: #51a5b3; }
 
 .feature-inspector { margin-top: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfe; }
 .feature-inspector-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 24px; border-bottom: 1px solid var(--line); background: #edf3f8; }
@@ -444,6 +446,8 @@ main { position: relative; z-index: 2; }
 
 .artifact-note, .download-memory-note { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 15px 17px; border-radius: 14px; background: #edf3f8; color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .artifact-note svg { flex: none; color: var(--teal); }
+.translation-note { display: block; margin: 0 0 1rem; overflow-wrap: anywhere; }
+.specificity-evidence details, .reading-guide code { overflow-wrap: anywhere; }
 .preferred-downloads { display: grid; gap: 18px; }
 .download-format-note { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: .875rem; }
 .download-format-note strong { padding: 6px 9px; border-radius: 8px; background: #e9f4f1; color: var(--teal-dark); font-size: .875rem; }
